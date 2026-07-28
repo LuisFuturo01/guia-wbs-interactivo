@@ -34,10 +34,10 @@ function updateBrowserUrl(wbId: number, tab: 'teoria' | 'practica') {
   const hasExercises = Boolean(targetWb?.exercises && targetWb.exercises.length > 0);
   const effectiveTab = hasExercises ? tab : 'teoria';
 
-  const newPath = effectiveTab === 'practica' ? `/wb${wbId}/practica` : `/wb${wbId}`;
+  const newHash = effectiveTab === 'practica' ? `#/wb${wbId}/practica` : `#/wb${wbId}`;
 
-  if (window.location.pathname !== newPath) {
-    window.history.pushState({ wbId, tab: effectiveTab }, '', newPath);
+  if (window.location.hash !== newHash) {
+    window.history.pushState({ wbId, tab: effectiveTab }, '', newHash);
   }
 }
 
@@ -59,7 +59,7 @@ export function App() {
     }
   }, [darkMode]);
 
-  // Sync state when user uses browser back / forward buttons
+  // Sync state when user uses browser back / forward buttons or modifies URL hash
   useEffect(() => {
     const handlePopState = () => {
       const route = parseRouteFromUrl();
@@ -68,7 +68,11 @@ export function App() {
     };
 
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handlePopState);
+    };
   }, []);
 
   const filteredWorkbooks = WORKBOOKS_DATA.filter((wb) => {
