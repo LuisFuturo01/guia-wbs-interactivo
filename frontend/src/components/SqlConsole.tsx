@@ -344,6 +344,11 @@ export const SqlConsole: React.FC<SqlConsoleProps> = ({ initialQuery = 'SELECT *
                       <code>{queryResult.query}</code>
                     </div>
                   )}
+                  {queryResult.errno === 1146 && (
+                    <div style={{ marginTop: '10px', paddingTop: '10px', borderTop: '1px dashed rgba(255, 255, 255, 0.2)', fontSize: '0.85rem', color: '#fbbf24' }}>
+                      💡 <strong>Sugerencia:</strong> Si la tabla fue eliminada o modificada en un ejercicio anterior, puedes presionar el botón <strong>Reiniciar BD</strong> en la barra superior para restaurar todas las tablas iniciales de <code>{CURRENT_DB_NAME}</code>.
+                    </div>
+                  )}
                 </div>
               </div>
             ) : queryResult.affectedRows !== undefined ? (
