@@ -1,5 +1,5 @@
 import React from 'react';
-import { Database, Search, Moon, Sun, ShieldCheck, Menu, X } from 'lucide-react';
+import { Search, Moon, Sun, ShieldCheck, Menu, X } from 'lucide-react';
 
 interface HeaderProps {
   darkMode: boolean;

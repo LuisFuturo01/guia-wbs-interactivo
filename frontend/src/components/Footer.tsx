@@ -1,5 +1,5 @@
 import React from 'react';
-import { Database, ShieldCheck, Heart } from 'lucide-react';
+import { ShieldCheck, Heart } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
