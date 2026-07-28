@@ -532,6 +532,20 @@ body.dark-theme .error-msg-content {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+  position: relative;
+}
+
+.logo-badge.cursor-pointer {
+  cursor: pointer;
+}
+
+.mobile-info-indicator {
+  display: none;
+}
+
+.brand-info-box {
+  display: flex;
+  flex-direction: column;
 }
 
 .header-logo-img {
@@ -608,8 +622,94 @@ body.dark-theme .error-msg-content {
 }
 
 @media (max-width: 640px) {
+  .header-content {
+    padding: 0.5rem 0.65rem;
+    gap: 0.4rem;
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+
+  .header-left {
+    gap: 0.35rem;
+    min-width: 0;
+    flex: 1;
+    overflow: visible;
+  }
+
+  .mobile-info-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    bottom: -3px;
+    right: -3px;
+    background: var(--accent-color, #6366f1);
+    color: white;
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    box-shadow: 0 0 6px rgba(99, 102, 241, 0.6);
+    border: 1px solid var(--bg-card);
+  }
+
+  .brand-info-box {
+    display: none;
+  }
+
+  .brand-info-box.mobile-visible {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0.75rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 0.85rem 1.1rem;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 25px rgba(99, 102, 241, 0.2);
+    z-index: 100;
+    min-width: 260px;
+    max-width: calc(100vw - 1.5rem);
+    animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .brand-info-box.mobile-visible .brand-title {
+    font-size: 1.1rem;
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .brand-info-box.mobile-visible .team-credit {
+    font-size: 0.78rem;
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .brand-info-box.mobile-visible .team-credit-prefix {
+    display: inline;
+  }
+
+  .header-logo-img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .header-right {
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
   .search-input {
-    width: 140px;
+    width: 120px;
+    padding: 0.35rem 0.4rem 0.35rem 1.65rem;
+    font-size: 0.76rem;
+  }
+
+  .search-icon {
+    left: 0.5rem;
+    width: 13px;
+    height: 13px;
   }
 }
 
@@ -1374,6 +1474,124 @@ body.dark-theme .error-msg-content {
   font-size: 0.82rem;
   overflow-x: auto;
   white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+pre, code {
+  max-width: 100%;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Global Mobile Overflow Fixes */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+.app-root {
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .main-layout {
+    margin: 0.75rem auto;
+    padding: 0 0.5rem;
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+
+  .content-area {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .theory-container {
+    gap: 0.85rem;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .theory-header-banner {
+    padding: 1rem;
+  }
+
+  .theory-title {
+    font-size: 1.2rem;
+    word-break: break-word;
+  }
+
+  .theory-desc {
+    font-size: 0.82rem;
+    word-break: break-word;
+  }
+
+  .theory-card {
+    padding: 0.85rem;
+    gap: 0.75rem;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    word-break: break-word;
+  }
+
+  .section-paragraph {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .key-points-box {
+    padding: 0.65rem;
+  }
+
+  .key-points-list {
+    padding-left: 0.85rem;
+    font-size: 0.78rem;
+    word-break: break-word;
+  }
+
+  .key-points-list li {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .step-card {
+    padding: 0.75rem;
+  }
+
+  .step-card-title {
+    font-size: 0.85rem;
+  }
+
+  .step-card-desc {
+    font-size: 0.8rem;
+    word-break: break-word;
+  }
+
+  .table-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .custom-table th, .custom-table td {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.74rem;
+    word-break: break-word;
+  }
 }
 
 .console-panel {

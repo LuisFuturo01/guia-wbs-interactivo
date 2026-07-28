@@ -1,5 +1,5 @@
-import React from 'react';
-import { Search, Moon, Sun, ShieldCheck, Menu, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { Search, Moon, Sun, ShieldCheck, Menu, X, Info } from 'lucide-react';
 
 interface HeaderProps {
   darkMode: boolean;
@@ -18,6 +18,8 @@ export const Header: React.FC<HeaderProps> = ({
   mobileMenuOpen,
   onToggleMobileMenu,
 }) => {
+  const [mobileInfoOpen, setMobileInfoOpen] = useState<boolean>(false);
+
   return (
     <header className="header-container">
       <div className="header-content">
@@ -30,16 +32,27 @@ export const Header: React.FC<HeaderProps> = ({
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
-          <div className="logo-badge">
+          <div
+            onClick={() => setMobileInfoOpen(!mobileInfoOpen)}
+            className="logo-badge cursor-pointer"
+            title="Tocar para ver/ocultar información del proyecto"
+          >
             <img src="/logo.png" alt="Logo COB" className="header-logo-img" />
+            <span className="mobile-info-indicator" aria-hidden="true">
+              <Info size={10} />
+            </span>
           </div>
-          <div>
+
+          <div className={`brand-info-box ${mobileInfoOpen ? 'mobile-visible' : ''}`}>
             <div className="brand-title">
               Ayuda Workbooks
             </div>
             <div className="team-credit">
               <ShieldCheck size={14} className="team-icon" />
-              <span>Desarrollado por: <strong>Central Obrera de Base de Datos (COB)</strong></span>
+              <span>
+                <span className="team-credit-prefix">Desarrollado por: </span>
+                <strong>Central Obrera de Base de Datos (COB)</strong>
+              </span>
             </div>
           </div>
         </div>
