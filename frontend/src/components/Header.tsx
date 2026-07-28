@@ -31,7 +31,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           <div className="logo-badge">
-            <Database className="logo-icon" size={24} />
+            <img src="/logo.png" alt="Logo COB" className="header-logo-img" />
           </div>
           <div>
             <div className="brand-title">

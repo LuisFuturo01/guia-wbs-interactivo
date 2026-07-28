@@ -7,7 +7,7 @@ export const Footer: React.FC = () => {
       <div className="footer-content">
         <div className="footer-brand">
           <div className="footer-logo">
-            <Database size={20} className="text-accent" />
+            <img src="/logo.png" alt="Logo COB" className="footer-logo-img" />
             <span>Ayuda Workbooks</span>
           </div>
         </div>

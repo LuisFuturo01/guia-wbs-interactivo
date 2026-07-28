@@ -48,6 +48,23 @@ export function App() {
   const [activeTab, setActiveTab] = useState<'teoria' | 'practica'>(initialRoute.tab);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [showSplash, setShowSplash] = useState<boolean>(true);
+  const [splashFading, setSplashFading] = useState<boolean>(false);
+
+  useEffect(() => {
+    const timer1 = setTimeout(() => {
+      setSplashFading(true);
+    }, 1700); // Iniciar desvanecido suave a los 1.7s
+
+    const timer2 = setTimeout(() => {
+      setShowSplash(false);
+    }, 2100); // Remover del DOM a los 2.1s
+
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+    };
+  }, []);
 
   useEffect(() => {
     if (darkMode) {
@@ -131,7 +148,27 @@ export function App() {
   };
 
   return (
-    <div className={`app-root ${darkMode ? 'dark-theme' : 'light-theme'}`}>
+    <>
+      {showSplash && (
+        <div className={`splash-screen-overlay ${splashFading ? 'fade-out' : ''}`}>
+          <div className="splash-card">
+            <div className="splash-logo-wrapper">
+              <img src="/logo.png" alt="Logo COB" className="splash-logo-img" />
+              <div className="splash-glow-ring"></div>
+            </div>
+            <div className="splash-text-group">
+              <h1 className="splash-main-title">CENTRAL OBRERA DE BASE DE DATOS</h1>
+              <div className="splash-group-badge">GRUPO 2</div>
+            </div>
+            <div className="splash-progress-bar">
+              <div className="splash-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className={`app-root ${darkMode ? 'dark-theme' : 'light-theme'}`}>
+
       <Header
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode(!darkMode)}
@@ -162,7 +199,8 @@ export function App() {
 
       <Footer />
     </div>
-  );
+  </>
+);
 }
 
 export default App;
