@@ -153,7 +153,10 @@ export function App() {
         <div className={`splash-screen-overlay ${splashFading ? 'fade-out' : ''}`}>
           <div className="splash-card">
             <div className="splash-logo-wrapper">
-              <img src="/logo.png" alt="Logo COB" className="splash-logo-img" />
+              <img src="/logo.png" alt="" className="splash-logo-shadow-layer" aria-hidden="true" />
+              <div className="splash-logo-circle">
+                <img src="/logo.png" alt="Logo COB" className="splash-logo-img" />
+              </div>
               <div className="splash-glow-ring"></div>
             </div>
             <div className="splash-text-group">

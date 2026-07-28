@@ -524,15 +524,15 @@ body.dark-theme .error-msg-content {
 }
 
 .logo-badge {
-  background: rgba(99, 102, 241, 0.12);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-  padding: 0.35rem;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.25rem;
+  border-radius: 9999px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
   position: relative;
+  transition: all 0.3s ease;
 }
 
 .logo-badge.cursor-pointer {
@@ -548,11 +548,63 @@ body.dark-theme .error-msg-content {
   flex-direction: column;
 }
 
-.header-logo-img {
-  width: 32px;
-  height: 32px;
+/* Header logo wrapper */
+.header-logo-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Capa de sombra azul difuminada según el contorno del logo PNG tras el círculo blanco */
+.header-logo-shadow-layer {
+  position: absolute;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
-  border-radius: 6px;
+  z-index: 1;
+  filter: drop-shadow(0px 4px 10px rgba(37, 99, 235, 0.95)) drop-shadow(0px 0px 18px rgba(59, 130, 246, 0.85)) blur(1.5px);
+  transform: translateY(2px) scale(1.08);
+  pointer-events: none;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Círculo blanco que contiene el logo PNG en el header */
+.header-logo-circle {
+  position: relative;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 15px rgba(59, 130, 246, 0.45);
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0px 1px 4px rgba(37, 99, 235, 0.45));
+}
+
+.logo-badge:hover .header-logo-circle {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 22px rgba(59, 130, 246, 0.7);
+}
+
+.logo-badge:hover .header-logo-shadow-layer {
+  transform: translateY(3px) scale(1.15);
+  filter: drop-shadow(0px 6px 16px rgba(37, 99, 235, 1)) drop-shadow(0px 0px 24px rgba(59, 130, 246, 0.95)) blur(2px);
 }
 
 .footer-logo-img {
@@ -690,9 +742,14 @@ body.dark-theme .error-msg-content {
     display: inline;
   }
 
-  .header-logo-img {
-    width: 28px;
-    height: 28px;
+  .header-logo-wrapper {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header-logo-circle, .header-logo-shadow-layer {
+    width: 30px;
+    height: 30px;
   }
 
   .header-right {
@@ -2100,42 +2157,89 @@ body.light-theme .results-grid tbody tr:nth-child(even) {
 /* PC Logo dimensions */
 .splash-logo-wrapper {
   position: relative;
-  width: 140px;
-  height: 140px;
+  width: 150px;
+  height: 150px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.splash-logo-img {
-  width: 120px;
-  height: 120px;
+/* Capa trasera que proyecta la sombra azul difuminada según la silueta del logo PNG */
+.splash-logo-shadow-layer {
+  position: absolute;
+  width: 130px;
+  height: 130px;
   object-fit: contain;
+  z-index: 1;
+  /* Sombra difuminada azul siguiendo el contorno transparente de la imagen PNG */
+  filter: drop-shadow(0px 10px 22px rgba(37, 99, 235, 0.95)) drop-shadow(0px 0px 35px rgba(59, 130, 246, 0.85)) blur(3px);
+  transform: translateY(8px) scale(1.08);
+  animation: shadowPulse 1.5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Círculo blanco que contiene el logo PNG */
+.splash-logo-circle {
+  position: relative;
   z-index: 2;
+  width: 130px;
+  height: 130px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 28px rgba(59, 130, 246, 0.4);
   animation: logoPulse 1.5s ease-in-out infinite alternate;
+  box-sizing: border-box;
+}
+
+/* Logo PNG frontal con sombra azul sobre los bordes de la imagen dentro del círculo */
+.splash-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0px 3px 8px rgba(37, 99, 235, 0.5));
 }
 
 @keyframes logoPulse {
   from {
-    transform: scale(0.95);
-    filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.4));
+    transform: scale(0.96);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(59, 130, 246, 0.35);
   }
   to {
-    transform: scale(1.05);
-    filter: drop-shadow(0 0 28px rgba(99, 102, 241, 0.9));
+    transform: scale(1.04);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 45px rgba(59, 130, 246, 0.65);
+  }
+}
+
+@keyframes shadowPulse {
+  from {
+    transform: translateY(4px) scale(1);
+    opacity: 0.7;
+    filter: drop-shadow(0px 8px 18px rgba(37, 99, 235, 0.85)) drop-shadow(0px 0px 25px rgba(59, 130, 246, 0.75)) blur(2px);
+  }
+  to {
+    transform: translateY(10px) scale(1.12);
+    opacity: 0.95;
+    filter: drop-shadow(0px 14px 32px rgba(37, 99, 235, 1)) drop-shadow(0px 0px 45px rgba(59, 130, 246, 0.95)) blur(5px);
   }
 }
 
 .splash-glow-ring {
   position: absolute;
-  top: -8px;
-  left: -8px;
-  right: -8px;
-  bottom: -8px;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
   border-radius: 50%;
-  border: 3px solid transparent;
-  border-top-color: #6366f1;
-  border-right-color: #10b981;
+  border: 3.5px solid transparent;
+  border-top-color: #3b82f6;
+  border-right-color: #60a5fa;
+  z-index: 1;
   animation: spinGlow 1s linear infinite;
 }
 
@@ -2215,21 +2319,32 @@ body.light-theme .results-grid tbody tr:nth-child(even) {
   }
 
   .splash-logo-wrapper {
+    width: 110px;
+    height: 110px;
+  }
+
+  .splash-logo-circle {
     width: 95px;
     height: 95px;
+    padding: 10px;
+  }
+
+  .splash-logo-shadow-layer {
+    width: 85px;
+    height: 85px;
   }
 
   .splash-logo-img {
-    width: 80px;
-    height: 80px;
+    width: 100%;
+    height: 100%;
   }
 
   .splash-glow-ring {
-    top: -5px;
-    left: -5px;
-    right: -5px;
-    bottom: -5px;
-    border-width: 2px;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    border-width: 2.5px;
   }
 
   .splash-main-title {

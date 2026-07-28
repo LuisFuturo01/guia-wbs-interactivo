@@ -37,7 +37,12 @@ export const Header: React.FC<HeaderProps> = ({
             className="logo-badge cursor-pointer"
             title="Tocar para ver/ocultar información del proyecto"
           >
-            <img src="/logo.png" alt="Logo COB" className="header-logo-img" />
+            <div className="header-logo-wrapper">
+              <img src="/logo.png" alt="" className="header-logo-shadow-layer" aria-hidden="true" />
+              <div className="header-logo-circle">
+                <img src="/logo.png" alt="Logo COB" className="header-logo-img" />
+              </div>
+            </div>
             <span className="mobile-info-indicator" aria-hidden="true">
               <Info size={10} />
             </span>
