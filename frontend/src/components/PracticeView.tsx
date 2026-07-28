@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import type { WorkbookData, Exercise } from '../types/workbook';
 import { SqlConsole } from './SqlConsole';
 import { Terminal, CheckCircle2, Eye, EyeOff, Sparkles, HelpCircle, Code2, Layers } from 'lucide-react';
@@ -17,6 +17,16 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ workbook }) => {
   );
   const [mobileView, setMobileView] = useState<'both' | 'exercise' | 'console'>('both');
 
+  // Synchronize exercise state whenever the active workbook changes
+  useEffect(() => {
+    if (workbook.exercises && workbook.exercises.length > 0) {
+      const firstEx = workbook.exercises[0];
+      setSelectedExerciseId(firstEx.id);
+      setShowSolution(false);
+      setActiveConsoleQuery(firstEx.initialQuery || firstEx.solutionQuery || 'SELECT * FROM MEDICO;');
+    }
+  }, [workbook.id, workbook.exercises]);
+
   const activeExercise =
     workbook.exercises.find((ex) => ex.id === selectedExerciseId) || workbook.exercises[0];
 
@@ -26,18 +36,23 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ workbook }) => {
     setActiveConsoleQuery(ex.initialQuery || ex.solutionQuery);
   };
 
+  const handleLoadQueryToConsole = (queryToLoad: string) => {
+    setActiveConsoleQuery(queryToLoad);
+    // Switch to console view on mobile automatically if clicked
+    if (window.innerWidth <= 1024) {
+      setMobileView('console');
+    }
+  };
+
   return (
     <div className="practice-container">
       {/* Top Banner */}
       <div className="practice-header">
         <div className="practice-header-main">
           <div className="badge-pill accent">
-            <Terminal size={14} /> Taller Práctico Interactivo
+            <Terminal size={14} /> Práctica de Consola SQL
           </div>
           <h1 className="practice-title">Práctica: {workbook.title}</h1>
-          <p className="practice-subtitle">
-            Base de Datos activa: <code className="db-highlight">learning_db</code> @ localhost (root)
-          </p>
         </div>
 
         {/* Mobile View Switcher (Only visible on small screens) */}
@@ -64,7 +79,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ workbook }) => {
         </span>
         <div className="pills-list">
           {workbook.exercises.map((ex, index) => {
-            const isSelected = ex.id === selectedExerciseId;
+            const isSelected = ex.id === activeExercise?.id;
             return (
               <button
                 key={ex.id}
@@ -123,7 +138,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ workbook }) => {
                   </div>
                   <pre className="solution-code">{activeExercise.solutionQuery}</pre>
                   <button
-                    onClick={() => setActiveConsoleQuery(activeExercise.solutionQuery)}
+                    onClick={() => handleLoadQueryToConsole(activeExercise.solutionQuery)}
                     className="load-solution-btn"
                   >
                     <CheckCircle2 size={14} /> Cargar en la Consola
@@ -137,7 +152,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ workbook }) => {
                   </div>
                   <pre className="initial-code">{activeExercise.initialQuery || activeExercise.solutionQuery}</pre>
                   <button
-                    onClick={() => setActiveConsoleQuery(activeExercise.initialQuery || activeExercise.solutionQuery)}
+                    onClick={() => handleLoadQueryToConsole(activeExercise.initialQuery || activeExercise.solutionQuery)}
                     className="load-solution-btn secondary"
                   >
                     <CheckCircle2 size={14} /> Cargar Plantilla
@@ -150,7 +165,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ workbook }) => {
 
         {/* Right Column: Live SQL Console */}
         <div className={`console-panel ${mobileView === 'exercise' ? 'mobile-hidden' : ''}`}>
-          <SqlConsole initialQuery={activeConsoleQuery} />
+          <SqlConsole
+            key={`${activeExercise?.id || workbook.id}-${activeConsoleQuery}`}
+            initialQuery={activeConsoleQuery}
+          />
         </div>
       </div>
     </div>

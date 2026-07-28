@@ -12,7 +12,9 @@ import {
   Network,
   ShieldCheck,
   CheckCircle2,
-  Terminal
+  Terminal,
+  BookOpen,
+  SearchX
 } from 'lucide-react';
 
 interface WorkbookNavProps {
@@ -45,7 +47,8 @@ export const WorkbookNav: React.FC<WorkbookNavProps> = ({
   onSelectTab,
   mobileMenuOpen = false,
 }) => {
-  const activeWb = workbooks.find((w) => w.id === activeWorkbookId) || workbooks[0];
+  const activeWb = workbooks.find((w) => w.id === activeWorkbookId) || workbooks[0] || null;
+  const hasExercises = Boolean(activeWb?.exercises && activeWb.exercises.length > 0);
 
   return (
     <aside className={`nav-sidebar ${mobileMenuOpen ? 'mobile-open' : ''}`}>
@@ -55,31 +58,38 @@ export const WorkbookNav: React.FC<WorkbookNavProps> = ({
       </div>
 
       <div className="nav-list">
-        {workbooks.map((wb) => {
-          const IconComponent = ICON_MAP[wb.iconName] || Server;
-          const isActive = wb.id === activeWorkbookId;
+        {workbooks.length === 0 ? (
+          <div className="nav-empty-search">
+            <SearchX size={24} className="text-muted mb-2" />
+            <p>No se encontraron temas o workbooks con ese criterio.</p>
+          </div>
+        ) : (
+          workbooks.map((wb) => {
+            const IconComponent = ICON_MAP[wb.iconName] || Server;
+            const isActive = wb.id === activeWorkbookId;
 
-          return (
-            <button
-              key={wb.id}
-              onClick={() => onSelectWorkbook(wb.id)}
-              className={`wb-nav-btn ${isActive ? 'active' : ''}`}
-            >
-              <div className="wb-icon-container">
-                <IconComponent size={18} />
-              </div>
-              <div className="wb-nav-info">
-                <span className="wb-nav-badge">{wb.badgeText}</span>
-                <span className="wb-nav-title">{wb.title.replace(/^Workbook \d+: /, '')}</span>
-              </div>
-              {wb.requiresSqlConsole && (
-                <span title="Soporta Consola SQL Interactiva">
-                  <Terminal size={14} className="sql-indicator" />
-                </span>
-              )}
-            </button>
-          );
-        })}
+            return (
+              <button
+                key={wb.id}
+                onClick={() => onSelectWorkbook(wb.id)}
+                className={`wb-nav-btn ${isActive ? 'active' : ''}`}
+              >
+                <div className="wb-icon-container">
+                  <IconComponent size={18} />
+                </div>
+                <div className="wb-nav-info">
+                  <span className="wb-nav-badge">{wb.badgeText}</span>
+                  <span className="wb-nav-title">{wb.title.replace(/^Workbook \d+: /, '')}</span>
+                </div>
+                {wb.requiresSqlConsole && (
+                  <span title="Soporta Consola SQL Interactiva">
+                    <Terminal size={14} className="sql-indicator" />
+                  </span>
+                )}
+              </button>
+            );
+          })
+        )}
       </div>
 
       {/* Sub-tab view switcher (Teoría vs Práctica) */}
@@ -92,13 +102,20 @@ export const WorkbookNav: React.FC<WorkbookNavProps> = ({
           <span>Teoría</span>
         </button>
 
-        <button
-          onClick={() => onSelectTab('practica')}
-          className={`mode-tab-btn ${activeTab === 'practica' ? 'active' : ''}`}
-        >
-          <Terminal size={15} />
-          <span>Práctica {activeWb.requiresSqlConsole ? '(SQL)' : ''}</span>
-        </button>
+        {hasExercises ? (
+          <button
+            onClick={() => onSelectTab('practica')}
+            className={`mode-tab-btn ${activeTab === 'practica' ? 'active' : ''}`}
+          >
+            <Terminal size={15} />
+            <span>Práctica SQL</span>
+          </button>
+        ) : (
+          <div className="no-practice-badge">
+            <BookOpen size={13} />
+            <span>Guía Teórica</span>
+          </div>
+        )}
       </div>
     </aside>
   );

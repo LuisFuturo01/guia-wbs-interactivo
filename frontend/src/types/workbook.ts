@@ -1,3 +1,11 @@
+export interface TheoryStep {
+  stepNumber: number;
+  title: string;
+  description: string;
+  image?: string;
+  note?: string;
+}
+
 export interface TheorySection {
   title: string;
   subtitle?: string;
@@ -9,6 +17,7 @@ export interface TheorySection {
     headers: string[];
     rows: string[][];
   };
+  steps?: TheoryStep[];
 }
 
 export interface Exercise {
@@ -38,6 +47,10 @@ export interface WorkbookData {
 export interface SqlQueryResult {
   success: boolean;
   message?: string;
+  errno?: number;
+  sqlState?: string;
+  code?: string;
+  sqlMessage?: string;
   columns?: string[];
   rows?: Record<string, unknown>[];
   affectedRows?: number;

@@ -10,9 +10,6 @@ export const Footer: React.FC = () => {
             <Database size={20} className="text-accent" />
             <span>Ayuda Workbooks</span>
           </div>
-          <p className="footer-tagline">
-            Plataforma Web Interactiva para el Taller de Base de Datos (MySQL 8.0).
-          </p>
         </div>
 
         <div className="footer-credits">
@@ -24,7 +21,7 @@ export const Footer: React.FC = () => {
             </div>
           </div>
           <p className="copyright-text">
-            Desarrollado con <Heart size={14} className="inline text-rose-500 mx-1" /> para la UMSA - Taller de Base de Datos © {new Date().getFullYear()}
+            Desarrollado con <Heart size={14} className="inline text-rose-500 mx-1" /> para la UMSA - BASE DE DATOS 2 © {new Date().getFullYear()}
           </p>
         </div>
       </div>

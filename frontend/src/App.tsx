@@ -7,10 +7,45 @@ import { PracticeView } from './components/PracticeView';
 import { Footer } from './components/Footer';
 import './App.css';
 
+function parseRouteFromUrl(): { wbId: number; tab: 'teoria' | 'practica' } {
+  const path = window.location.pathname.toLowerCase();
+  const hash = window.location.hash.toLowerCase().replace('#', '');
+  const combined = `${path} ${hash}`;
+
+  const match = combined.match(/wb[-_]?(\d+)/i);
+  let wbId = 1;
+  if (match && match[1]) {
+    const parsed = parseInt(match[1], 10);
+    if (parsed >= 1 && parsed <= 10) {
+      wbId = parsed;
+    }
+  }
+
+  let tab: 'teoria' | 'practica' = 'teoria';
+  if (combined.includes('practica')) {
+    tab = 'practica';
+  }
+
+  return { wbId, tab };
+}
+
+function updateBrowserUrl(wbId: number, tab: 'teoria' | 'practica') {
+  const targetWb = WORKBOOKS_DATA.find((w) => w.id === wbId);
+  const hasExercises = Boolean(targetWb?.exercises && targetWb.exercises.length > 0);
+  const effectiveTab = hasExercises ? tab : 'teoria';
+
+  const newPath = effectiveTab === 'practica' ? `/wb${wbId}/practica` : `/wb${wbId}`;
+
+  if (window.location.pathname !== newPath) {
+    window.history.pushState({ wbId, tab: effectiveTab }, '', newPath);
+  }
+}
+
 export function App() {
+  const initialRoute = parseRouteFromUrl();
   const [darkMode, setDarkMode] = useState<boolean>(true);
-  const [activeWorkbookId, setActiveWorkbookId] = useState<number>(1);
-  const [activeTab, setActiveTab] = useState<'teoria' | 'practica'>('teoria');
+  const [activeWorkbookId, setActiveWorkbookId] = useState<number>(initialRoute.wbId);
+  const [activeTab, setActiveTab] = useState<'teoria' | 'practica'>(initialRoute.tab);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
@@ -24,6 +59,18 @@ export function App() {
     }
   }, [darkMode]);
 
+  // Sync state when user uses browser back / forward buttons
+  useEffect(() => {
+    const handlePopState = () => {
+      const route = parseRouteFromUrl();
+      setActiveWorkbookId(route.wbId);
+      setActiveTab(route.tab);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const filteredWorkbooks = WORKBOOKS_DATA.filter((wb) => {
     if (!searchTerm.trim()) return true;
     const term = searchTerm.toLowerCase();
@@ -33,13 +80,51 @@ export function App() {
       wb.theory.some(
         (t) =>
           t.title.toLowerCase().includes(term) ||
-          t.content.some((c) => c.toLowerCase().includes(term))
+          t.content.some((c) => c.toLowerCase().includes(term)) ||
+          t.keyPoints?.some((k) => k.toLowerCase().includes(term)) ||
+          t.syntax?.toLowerCase().includes(term) ||
+          t.codeExample?.toLowerCase().includes(term)
       )
     );
   });
 
+  // Automatically keep activeWorkbookId valid if filteredWorkbooks changes
+  useEffect(() => {
+    if (searchTerm.trim() && filteredWorkbooks.length > 0) {
+      if (!filteredWorkbooks.some((w) => w.id === activeWorkbookId)) {
+        const firstId = filteredWorkbooks[0].id;
+        setActiveWorkbookId(firstId);
+        updateBrowserUrl(firstId, activeTab);
+      }
+    }
+  }, [searchTerm, filteredWorkbooks, activeWorkbookId, activeTab]);
+
   const activeWorkbook =
     WORKBOOKS_DATA.find((wb) => wb.id === activeWorkbookId) || WORKBOOKS_DATA[0];
+
+  const hasExercises = Boolean(activeWorkbook.exercises && activeWorkbook.exercises.length > 0);
+
+  const handleSelectWorkbook = (id: number) => {
+    setActiveWorkbookId(id);
+    const targetWb = WORKBOOKS_DATA.find((w) => w.id === id);
+    const targetHasExercises = Boolean(targetWb?.exercises && targetWb.exercises.length > 0);
+    const nextTab = targetHasExercises ? activeTab : 'teoria';
+
+    if (!targetHasExercises) {
+      setActiveTab('teoria');
+    }
+
+    updateBrowserUrl(id, nextTab);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectTab = (tab: 'teoria' | 'practica') => {
+    const nextTab = (tab === 'practica' && !hasExercises) ? 'teoria' : tab;
+    setActiveTab(nextTab);
+    updateBrowserUrl(activeWorkbookId, nextTab);
+    setMobileMenuOpen(false);
+  };
 
   return (
     <div className={`app-root ${darkMode ? 'dark-theme' : 'light-theme'}`}>
@@ -56,22 +141,15 @@ export function App() {
         <WorkbookNav
           workbooks={filteredWorkbooks}
           activeWorkbookId={activeWorkbookId}
-          onSelectWorkbook={(id) => {
-            setActiveWorkbookId(id);
-            setMobileMenuOpen(false);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          onSelectWorkbook={handleSelectWorkbook}
           activeTab={activeTab}
-          onSelectTab={(tab) => {
-            setActiveTab(tab);
-            setMobileMenuOpen(false);
-          }}
+          onSelectTab={handleSelectTab}
           mobileMenuOpen={mobileMenuOpen}
         />
 
         <main className="content-area">
-          {activeTab === 'teoria' ? (
-            <TheoryView workbook={activeWorkbook} />
+          {activeTab === 'teoria' || !hasExercises ? (
+            <TheoryView workbook={activeWorkbook} searchTerm={searchTerm} />
           ) : (
             <PracticeView workbook={activeWorkbook} />
           )}

@@ -36,7 +36,6 @@ export const Header: React.FC<HeaderProps> = ({
           <div>
             <div className="brand-title">
               Ayuda Workbooks
-              <span className="version-tag">Taller BD</span>
             </div>
             <div className="team-credit">
               <ShieldCheck size={14} className="team-icon" />
@@ -50,7 +49,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Search className="search-icon" size={16} />
             <input
               type="text"
-              placeholder="Buscar teoría o WB..."
+              placeholder="Buscar teoría o guía..."
               value={searchTerm}
               onChange={(e) => onSearchChange(e.target.value)}
               className="search-input"

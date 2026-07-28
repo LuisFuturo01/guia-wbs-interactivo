@@ -7,11 +7,16 @@ import {
   Table as TableIcon,
   Clock,
   CheckCircle,
-  AlertTriangle,
+  AlertOctagon,
   ChevronLeft,
   ChevronRight,
   Layers,
-  Sparkles
+  Sparkles,
+  RefreshCw,
+  Key,
+  ChevronDown,
+  ChevronUp,
+  Info
 } from 'lucide-react';
 
 interface SqlConsoleProps {
@@ -19,18 +24,60 @@ interface SqlConsoleProps {
   onQueryExecuted?: (result: SqlQueryResult) => void;
 }
 
-const DB_OPTIONS = ['learning_db', 'wb_hospital', 'wb3', 'gestor_db2', 'information_schema'];
+interface TableColumnSchema {
+  name: string;
+  type: string;
+  nullable: string;
+  key: string;
+  default: string | null;
+  extra?: string;
+}
+
+interface TableSchemaInfo {
+  name: string;
+  rowCount: number;
+  columns: TableColumnSchema[];
+}
+
 const ROWS_PER_PAGE_OPTIONS = [5, 10, 15, 20, 50, 100, 200];
+const CURRENT_DB_NAME = 'wb_hospital';
+const API_BASE_URL = (import.meta as any).env?.VITE_API_URL || 'http://localhost:5000';
+
+function preprocessQuery(rawQuery: string): string {
+  if (!rawQuery) return '';
+  const lines = rawQuery.split(/\r?\n/);
+  const filteredLines: string[] = [];
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (/^DELIMITER\b/i.test(trimmed)) {
+      continue;
+    }
+    let processed = line.replace(/END\s*(\/\/|\$\$)/gi, 'END;');
+    processed = processed.replace(/SET\s+MESSAGE\s+TEXT\s*=/gi, 'SET MESSAGE_TEXT =');
+    filteredLines.push(processed);
+  }
+
+  let result = filteredLines.join('\n').trim();
+  if (/(\/\/|\$\$)$/.test(result)) {
+    result = result.replace(/(\/\/|\$\$)$/, ';');
+  }
+
+  return result;
+}
 
 export const SqlConsole: React.FC<SqlConsoleProps> = ({ initialQuery = 'SELECT * FROM MEDICO;' }) => {
   const [query, setQuery] = useState(initialQuery);
-  const [dbName, setDbName] = useState('learning_db');
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
   const [isExecuting, setIsExecuting] = useState(false);
+  const [isResetting, setIsResetting] = useState(false);
   const [activeConsoleTab, setActiveConsoleTab] = useState<'resultados' | 'tablas'>('resultados');
 
   const [queryResult, setQueryResult] = useState<SqlQueryResult | null>(null);
+  const [schemaTables, setSchemaTables] = useState<TableSchemaInfo[]>([]);
+  const [expandedTable, setExpandedTable] = useState<string | null>('MEDICO');
+  const [resetMessage, setResetMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialQuery) {
@@ -38,34 +85,93 @@ export const SqlConsole: React.FC<SqlConsoleProps> = ({ initialQuery = 'SELECT *
     }
   }, [initialQuery]);
 
+  const fetchSchema = async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/sql/schema`);
+      const data = await res.json();
+      if (data.success && Array.isArray(data.tables)) {
+        setSchemaTables(data.tables);
+      }
+    } catch (e) {
+      console.warn('No se pudo cargar el esquema de tablas:', e);
+    }
+  };
+
+  useEffect(() => {
+    fetchSchema();
+  }, []);
+
   const executeSql = async () => {
-    if (!query.trim()) return;
+    const cleanQuery = preprocessQuery(query);
+    if (!cleanQuery.trim()) return;
 
     setIsExecuting(true);
     setCurrentPage(1);
 
     try {
-      const response = await fetch('http://localhost:5000/api/sql/execute', {
+      const response = await fetch(`${API_BASE_URL}/api/sql/execute`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          query,
-          dbName,
+          query: cleanQuery,
+          dbName: CURRENT_DB_NAME,
         }),
       });
 
       const data: SqlQueryResult = await response.json();
       setQueryResult(data);
+      if (data.success && (cleanQuery.toUpperCase().includes('CREATE') || cleanQuery.toUpperCase().includes('DROP') || cleanQuery.toUpperCase().includes('ALTER') || cleanQuery.toUpperCase().includes('INSERT') || cleanQuery.toUpperCase().includes('DELETE') || cleanQuery.toUpperCase().includes('TRUNCATE'))) {
+        fetchSchema();
+      }
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Error desconocido al conectar con el servidor backend Node.js.';
       setQueryResult({
         success: false,
-        message: `Error de red/servidor: ${errorMessage}. Asegúrate de que el backend Express está corriendo en http://localhost:5000.`,
+        errno: 500,
+        code: 'NETWORK_ERROR',
+        sqlState: '08S01',
+        sqlMessage: `Error de conexión HTTP: ${errorMessage}. Verifica que el servidor backend (node server.js) esté corriendo.`,
+        message: `Error de conexión: ${errorMessage}`
       });
     } finally {
       setIsExecuting(false);
+    }
+  };
+
+  const handleResetDb = async () => {
+    const confirmReset = window.confirm(
+      '¿Estás seguro de que deseas REINICIAR la base de datos wb_hospital?\n\nSe borrarán todas las tablas modificadas y se restaurarán los esquemas y datos iniciales por defecto.'
+    );
+
+    if (!confirmReset) return;
+
+    setIsResetting(true);
+    setResetMessage(null);
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/sql/reset-db`, {
+        method: 'POST',
+      });
+      const data = await res.json();
+      if (data.success) {
+        setResetMessage(data.message);
+        setQueryResult({
+          success: true,
+          message: data.message,
+          affectedRows: 0
+        });
+        fetchSchema();
+      } else {
+        alert(`Error al reiniciar la base de datos: ${data.message}`);
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Error de conexión';
+      alert(`No se pudo conectar con el servidor backend: ${msg}`);
+    } finally {
+      setIsResetting(false);
+      setTimeout(() => setResetMessage(null), 5000);
     }
   };
 
@@ -93,19 +199,7 @@ export const SqlConsole: React.FC<SqlConsoleProps> = ({ initialQuery = 'SELECT *
       <div className="console-toolbar">
         <div className="toolbar-group">
           <Database size={18} className="text-accent" />
-          <span className="toolbar-label">Base de Datos:</span>
-          <select
-            value={dbName}
-            onChange={(e) => setDbName(e.target.value)}
-            className="console-select"
-          >
-            {DB_OPTIONS.map((db) => (
-              <option key={db} value={db}>
-                {db}
-              </option>
-            ))}
-          </select>
-          <span className="free-access-tag">Acceso Libre</span>
+          <span className="toolbar-label font-bold text-white">Consola SQL</span>
         </div>
 
         <div className="toolbar-group">
@@ -124,6 +218,16 @@ export const SqlConsole: React.FC<SqlConsoleProps> = ({ initialQuery = 'SELECT *
               </option>
             ))}
           </select>
+
+          <button
+            onClick={handleResetDb}
+            disabled={isResetting}
+            className="console-btn danger"
+            title="Borra todas las tablas y restaura el estado inicial"
+          >
+            <RefreshCw size={14} className={isResetting ? 'animate-spin' : ''} />
+            {isResetting ? 'Reiniciando...' : 'Reiniciar BD'}
+          </button>
 
           <button
             onClick={handleFormatSql}
@@ -151,10 +255,17 @@ export const SqlConsole: React.FC<SqlConsoleProps> = ({ initialQuery = 'SELECT *
         </div>
       </div>
 
+      {resetMessage && (
+        <div className="reset-alert-banner">
+          <CheckCircle size={18} />
+          <span>{resetMessage}</span>
+        </div>
+      )}
+
       {/* SQL Editor Area */}
       <div className="editor-wrapper">
         <div className="editor-header">
-          <span>Consola SQL (MySQL 8.0 / Express Engine)</span>
+          <span>Editor de Consultas</span>
           <span className="editor-shortcut">Shift + Enter o clic en Ejecutar</span>
         </div>
         <textarea
@@ -173,7 +284,7 @@ export const SqlConsole: React.FC<SqlConsoleProps> = ({ initialQuery = 'SELECT *
         />
       </div>
 
-      {/* Result Tabs Bar (Historial removed) */}
+      {/* Result Tabs Bar */}
       <div className="console-tabs">
         <button
           onClick={() => setActiveConsoleTab('resultados')}
@@ -189,7 +300,7 @@ export const SqlConsole: React.FC<SqlConsoleProps> = ({ initialQuery = 'SELECT *
           onClick={() => setActiveConsoleTab('tablas')}
           className={`console-tab-btn ${activeConsoleTab === 'tablas' ? 'active' : ''}`}
         >
-          <Layers size={16} /> Tablas Disponibles
+          <Layers size={16} /> Tablas y Atributos {schemaTables.length > 0 && `(${schemaTables.length})`}
         </button>
 
         {queryResult?.executionTimeMs !== undefined && (
@@ -206,14 +317,33 @@ export const SqlConsole: React.FC<SqlConsoleProps> = ({ initialQuery = 'SELECT *
             {!queryResult ? (
               <div className="empty-state">
                 <TableIcon size={36} className="text-muted" />
-                <p>Haz clic en <strong>Ejecutar</strong> para procesar la consulta SQL.</p>
+                <p>Haz clic en <strong>Ejecutar</strong> para procesar la consulta SQL en <code>{CURRENT_DB_NAME}</code>.</p>
               </div>
             ) : !queryResult.success ? (
-              <div className="alert-box error">
-                <AlertTriangle size={20} className="alert-icon" />
-                <div>
-                  <strong>Error en la consulta SQL:</strong>
-                  <p>{queryResult.message}</p>
+              /* phpMyAdmin Styled Error Box */
+              <div className="phpmyadmin-error-box">
+                <div className="phpmyadmin-error-header">
+                  <AlertOctagon size={20} className="error-header-icon" />
+                  <span className="error-number-tag">
+                    #{queryResult.errno ? queryResult.errno : 'SQL'}
+                  </span>
+                  <span className="error-title-text">
+                    {queryResult.code || 'MySQL Query Error'}
+                  </span>
+                  {queryResult.sqlState && (
+                    <span className="sqlstate-tag">SQLSTATE: {queryResult.sqlState}</span>
+                  )}
+                </div>
+                <div className="phpmyadmin-error-body">
+                  <p className="error-msg-content">
+                    {queryResult.sqlMessage || queryResult.message}
+                  </p>
+                  {queryResult.query && (
+                    <div className="failed-query-snippet">
+                      <span className="failed-label">Consulta enviada:</span>
+                      <code>{queryResult.query}</code>
+                    </div>
+                  )}
                 </div>
               </div>
             ) : queryResult.affectedRows !== undefined ? (
@@ -228,7 +358,7 @@ export const SqlConsole: React.FC<SqlConsoleProps> = ({ initialQuery = 'SELECT *
                 {currentRows.length === 0 ? (
                   <div className="alert-box info">
                     <CheckCircle size={18} />
-                    <span>Consulta ejecutada correctamente. No se encontraron registros en el rango seleccionado.</span>
+                    <span>Consulta ejecutada correctamente. La consulta no retornó filas (0 registros).</span>
                   </div>
                 ) : (
                   <>
@@ -288,20 +418,108 @@ export const SqlConsole: React.FC<SqlConsoleProps> = ({ initialQuery = 'SELECT *
         )}
 
         {activeConsoleTab === 'tablas' && (
-          <div className="tables-schema-view">
-            <h3 className="schema-title">Estructura de la Base de Datos [{dbName}]</h3>
-            <div className="schema-grid">
-              {['HOSPITAL', 'MEDICO', 'PACIENTE', 'TRABAJA', 'ATIENDE', 'INTERNADO', 'AUDITORIA_MEDICO'].map((tbl) => (
-                <div key={tbl} className="schema-card" onClick={() => setQuery(`SELECT * FROM ${tbl};`)}>
-                  <div className="schema-card-header">
-                    <TableIcon size={16} /> <strong>{tbl}</strong>
-                  </div>
-                  <div className="schema-card-body">
-                    <span>Haga clic para consultar <code>SELECT * FROM {tbl}</code></span>
-                  </div>
-                </div>
-              ))}
+          <div className="tables-schema-inspector">
+            <div className="inspector-header">
+              <h3 className="schema-title">Estructura del Esquema [{CURRENT_DB_NAME}]</h3>
+              <button onClick={fetchSchema} className="refresh-schema-btn" title="Actualizar esquema de tablas">
+                <RefreshCw size={14} /> Actualizar Esquema
+              </button>
             </div>
+
+            {schemaTables.length === 0 ? (
+              <div className="empty-schema-state">
+                <Info size={28} />
+                <p>No se encontraron tablas en <code>{CURRENT_DB_NAME}</code> o la base de datos está vacía.</p>
+                <button onClick={handleResetDb} className="console-btn primary small">
+                  Restaurar Tablas por Defecto
+                </button>
+              </div>
+            ) : (
+              <div className="tables-accordion-list">
+                {schemaTables.map((tbl) => {
+                  const isExpanded = expandedTable === tbl.name;
+                  return (
+                    <div key={tbl.name} className={`table-schema-card ${isExpanded ? 'open' : ''}`}>
+                      <div
+                        className="table-schema-card-header"
+                        onClick={() => setExpandedTable(isExpanded ? null : tbl.name)}
+                      >
+                        <div className="table-title-group">
+                          <TableIcon size={18} className="text-accent" />
+                          <strong className="table-name">{tbl.name}</strong>
+                          <span className="row-count-badge">{tbl.rowCount} filas</span>
+                          <span className="cols-count-badge">{tbl.columns.length} atributos</span>
+                        </div>
+
+                        <div className="table-actions-group">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setQuery(`SELECT * FROM ${tbl.name};`);
+                              setActiveConsoleTab('resultados');
+                            }}
+                            className="quick-select-btn"
+                            title={`Cargar SELECT * FROM ${tbl.name}`}
+                          >
+                            <Play size={13} /> Consultar
+                          </button>
+                          {isExpanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                        </div>
+                      </div>
+
+                      {isExpanded && (
+                        <div className="attributes-container">
+                          <table className="attributes-table">
+                            <thead>
+                              <tr>
+                                <th>Campo / Atributo</th>
+                                <th>Tipo de Dato</th>
+                                <th>Llave / Restricción</th>
+                                <th>Nulo (NULL)</th>
+                                <th>Valor por Defecto</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {tbl.columns.map((col) => (
+                                <tr key={col.name}>
+                                  <td className="col-name-td">
+                                    <code>{col.name}</code>
+                                  </td>
+                                  <td className="col-type-td">{col.type}</td>
+                                  <td className="col-key-td">
+                                    {col.key === 'PRI' ? (
+                                      <span className="key-badge primary-key">
+                                        <Key size={11} /> PK (PRIMARY)
+                                      </span>
+                                    ) : col.key === 'MUL' ? (
+                                      <span className="key-badge foreign-key">FK (FOREIGN)</span>
+                                    ) : col.key === 'UNI' ? (
+                                      <span className="key-badge unique-key">UQ (UNIQUE)</span>
+                                    ) : (
+                                      <span className="text-muted">-</span>
+                                    )}
+                                  </td>
+                                  <td className="col-null-td">
+                                    {col.nullable === 'YES' ? (
+                                      <span className="null-yes">Sí</span>
+                                    ) : (
+                                      <span className="null-no">No</span>
+                                    )}
+                                  </td>
+                                  <td className="col-default-td">
+                                    {col.default !== null ? <code>{col.default}</code> : <span className="text-muted">Ninguno</span>}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
       </div>

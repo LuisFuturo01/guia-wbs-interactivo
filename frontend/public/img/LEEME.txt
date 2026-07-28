@@ -1,0 +1,27 @@
+===========================================================
+LISTADO DE IMÁGENES REQUERIDAS - AYUDA WORKBOOKS (COB)
+Directorio de destino: frontend/public/img/
+===========================================================
+
+WORKBOOK 1: Instalación de MySQL y XAMPP
+- wb1_img1.png  -> Descargar instalador de XAMPP
+- wb1_img2.png  -> Ejecutar instalador de XAMPP
+- wb1_img3.png  -> Aceptar permisos del antivirus
+- wb1_img4.png  -> Confirmar aviso de UAC
+- wb1_img5.png  -> Seleccionar componentes de XAMPP
+- wb1_img6.png  -> Finalizar instalación de XAMPP
+- wb1_img7.png  -> Abrir XAMPP Control Panel
+- wb1_img8.png  -> Iniciar Apache y MySQL
+- wb1_img9.png  -> Crear la base de datos
+- wb1_img10.png -> Abrir consola SQL phpMyAdmin
+
+WORKBOOK 2: Importación y Exportación MySQL
+- wb2_img1.png  -> Iniciar servicios en XAMPP
+- wb2_img2.png  -> Crear la base de datos
+- wb2_img3.png  -> Seleccionar archivo SQL importar
+- wb2_img4.png  -> Confirmar importación de tablas
+- wb2_img5.png  -> Configurar exportación en phpMyAdmin
+- wb2_img6.png  -> Descargar respaldo archivo SQL
+
+WORKBOOK 3: DDL y DML Modelo Hospitalario
+- wb3_img1.png  -> Diagrama modelo relacional hospital

@@ -7,174 +7,313 @@ export const WORKBOOKS_DATA: WorkbookData[] = [
     title: 'Workbook 1: Instalación de MySQL',
     badgeText: 'WB1 • Setup & XAMPP',
     iconName: 'Server',
-    description: 'Aprende los fundamentos del Sistema de Gestión de Bases de Datos MySQL 8.0, prerrequisitos, arquitectura e instalación con XAMPP y phpMyAdmin.',
+    description: 'Guía paso a paso para la instalación de MySQL 8.0 a través de XAMPP, habilitación de servicios Apache y MySQL, y creación de bases de datos y tablas mediante phpMyAdmin y Consola SQL.',
     category: 'Administración',
     requiresSqlConsole: false,
     theory: [
       {
-        title: '1. Arquitectura y Prerrequisitos de MySQL 8.0',
+        title: '1. Características del SGBD y Prerrequisitos',
         content: [
-          'MySQL es uno de los SGBD relacionales (RDBMS) más populares del mundo, caracterizado por su alto rendimiento, seguridad y soporte para transacciones ACID con el motor InnoDB.',
-          'En el entorno local de laboratorio se utiliza la suite XAMPP que integra Apache, MariaDB/MySQL y phpMyAdmin.'
+          'MySQL 8.0.x es el motor de base de datos relacional incluido dentro de la distribución de XAMPP 8.x para entornos de laboratorio y desarrollo.',
+          'Esta guía oficial desarrollada por el equipo Central Obrera de Base de Datos (COB) detalla el proceso completo para sistemas Windows 10/11 (también compatible con Linux y macOS).'
         ],
         keyPoints: [
-          'Sistema Operativo: Windows 10/11 (64-bit).',
-          'Permisos de Administrador para habilitar servicios de red.',
-          'Puerto por defecto de MySQL: 3306 (Asegurarse de que no esté ocupado por otros servicios como Skype o PostgreSQL).',
-          'Panel de Control de XAMPP para iniciar/detener servicios.'
-        ],
-        tables: {
-          headers: ['Componente', 'Descripción', 'Puerto / Ruta Standard'],
-          rows: [
-            ['Apache Web Server', 'Servidor HTTP para ejecutar phpMyAdmin', 'Puerto 80 / 443'],
-            ['MySQL Database', 'Servidor de base de datos relacional', 'Puerto 3306'],
-            ['phpMyAdmin', 'Interfaz web de administración gráfica', 'http://localhost/phpmyadmin/']
-          ]
-        }
+          'Permisos de Administrador requeridos en el equipo.',
+          'Descargar instalador oficial de XAMPP (xampp-windows-x64-8.2.12-0-installer.exe).',
+          'Al menos 2 GB de memoria RAM recomendados (1 GB libre en disco).',
+          'Puerto por defecto para el servicio MySQL: 3306.'
+        ]
       },
       {
-        title: '2. Pasos de Instalación y Verificación',
+        title: '2. Proceso de Instalación Paso a Paso',
         content: [
-          '1. Descargar el paquete de instalación oficial de XAMPP desde Apache Friends.',
-          '2. Ejecutar el instalador como Administrador y seleccionar los componentes Apache, MySQL y phpMyAdmin.',
-          '3. Definir la ruta de instalación (ejemplo: C:\\xampp o D:\\xampp).',
-          '4. Abrir el XAMPP Control Panel y hacer clic en Start junto a Apache y MySQL.',
-          '5. Abrir el navegador e ingresar a http://localhost/phpmyadmin/ para verificar el acceso.'
+          'Sigue los pasos secuenciales para completar la instalación de la suite XAMPP en tu equipo.'
         ],
-        syntax: '-- Verificación de versión mediante consola SQL\nSELECT VERSION(), CURRENT_USER(), NOW();',
-        codeExample: `SELECT 
-    VERSION() AS version_mysql,
-    USER() AS usuario_actual,
-    DATABASE() AS base_datos_activa;`
+        steps: [
+          {
+            stepNumber: 1,
+            title: 'Descargar XAMPP',
+            description: 'Descargar XAMPP desde la página oficial: https://www.apachefriends.org/es/index.html. Seleccionar la versión adaptada para Windows.',
+            image: '/img/wb1_img1.png'
+          },
+          {
+            stepNumber: 2,
+            title: 'Ejecutar el instalador',
+            description: 'Abrir el archivo descargado (xampp-windows-x64-8.2.12-0-installer.exe).',
+            image: '/img/wb1_img2.png'
+          },
+          {
+            stepNumber: 3,
+            title: 'Permisos del Antivirus',
+            description: 'Si el antivirus solicita permisos de instalación, seleccionar la opción "Sí".',
+            image: '/img/wb1_img3.png'
+          },
+          {
+            stepNumber: 4,
+            title: 'Control de Cuentas de Usuario (UAC)',
+            description: 'Seleccionar "Aceptar" en el aviso de advertencia del Control de Cuentas de Usuario.',
+            image: '/img/wb1_img4.png'
+          },
+          {
+            stepNumber: 5,
+            title: 'Ventana de Setup',
+            description: 'En la ventana inicial de bienvenida del instalador, hacer clic en "Next".'
+          },
+          {
+            stepNumber: 6,
+            title: 'Seleccionar Componentes',
+            description: 'Dejar seleccionados todos los componentes recomendados por defecto (Server Apache, MySQL, PHP, phpMyAdmin) y pulsar "Next".',
+            image: '/img/wb1_img5.png'
+          },
+          {
+            stepNumber: 7,
+            title: 'Directorio de Instalación',
+            description: 'Mantener la ruta por defecto C:\\xampp y hacer clic en "Next".'
+          },
+          {
+            stepNumber: 8,
+            title: 'Selección de Lenguaje',
+            description: 'Dejar el lenguaje por defecto en inglés y avanzar haciendo clic en "Next".'
+          },
+          {
+            stepNumber: 9,
+            title: 'Finalizar la Instalación',
+            description: 'Una vez finalizada la copia de archivos, presionar "Finish" para iniciar el XAMPP Control Panel.',
+            image: '/img/wb1_img6.png'
+          }
+        ]
+      },
+      {
+        title: '3. Configuración y Creación de la Base de Datos',
+        content: [
+          'Habilitación de los servicios y acceso a la consola de administración gráfica phpMyAdmin.'
+        ],
+        steps: [
+          {
+            stepNumber: 10,
+            title: 'Iniciar XAMPP Control Panel',
+            description: 'Buscar la aplicación XAMPP Control Panel en la barra de búsqueda de Windows y ejecutarla.',
+            image: '/img/wb1_img7.png'
+          },
+          {
+            stepNumber: 11,
+            title: 'Activar Servicios Apache y MySQL',
+            description: 'Hacer clic en el botón "Start" en las filas de Apache y MySQL hasta que ambos se muestren resaltados en color verde.',
+            image: '/img/wb1_img8.png'
+          },
+          {
+            stepNumber: 12,
+            title: 'Acceder a phpMyAdmin',
+            description: 'Hacer clic en el botón "Admin" del módulo MySQL para abrir la interfaz web http://localhost/phpmyadmin/ en el navegador.'
+          },
+          {
+            stepNumber: 13,
+            title: 'Crear la Base de Datos',
+            description: 'En phpMyAdmin, seleccionar "Nueva" en el menú lateral. Escribir el nombre (ej. MiprimerBD o learning_db), seleccionar la intercalación utf8mb4_general_ci y hacer clic en "Crear".',
+            image: '/img/wb1_img9.png'
+          },
+          {
+            stepNumber: 14,
+            title: 'Crear Tablas',
+            description: 'Especificar el nombre de la tabla y número de columnas en la interfaz gráfica o usar el editor SQL.',
+            note: 'Se pueden crear objetos mediante la interfaz gráfica o escribiendo instrucciones DDL directamente.'
+          },
+          {
+            stepNumber: 15,
+            title: 'Consola SQL',
+            description: 'Acceder al apartado "SQL" que funciona como editor de consultas para ejecutar comandos directamente.',
+            image: '/img/wb1_img10.png'
+          }
+        ]
       }
     ],
-    exercises: [
-      {
-        id: 'wb1-ex1',
-        title: 'Creación de Base de Datos inicial en phpMyAdmin',
-        description: 'Crea una base de datos nombrada `wb_hospital` con el cotejamiento `utf8mb4_general_ci` adecuado para caracteres internacionales.',
-        difficulty: 'Fácil',
-        initialQuery: 'CREATE DATABASE IF NOT EXISTS wb_hospital CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;',
-        solutionQuery: 'CREATE DATABASE IF NOT EXISTS wb_hospital CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;\nSHOW DATABASES;',
-        expectedResultNote: 'Debe mostrar la confirmación de la creación de la BD y listarla en SHOW DATABASES.'
-      }
-    ]
+    exercises: [] // Sin ejercicios prácticos SQL en las instrucciones
   },
   {
     id: 2,
     slug: 'wb2-import-export',
-    title: 'Workbook 2: Importación y Exportación',
+    title: 'Workbook 2: Importación y Exportación MySQL',
     badgeText: 'WB2 • Respaldo SQL',
     iconName: 'DatabaseBackup',
-    description: 'Técnicas de respaldo (Dump SQL), migración de esquemas y restauración de datos a través de la interfaz phpMyAdmin y línea de comandos.',
+    description: 'Instrucciones detalladas paso a paso para la importación y exportación de archivos de respaldo con extensión .sql a través de phpMyAdmin.',
     category: 'Administración',
     requiresSqlConsole: false,
     theory: [
       {
-        title: '1. Exportación de Bases de Datos (Backup / DDL + DML)',
+        title: '1. Proceso de Importación de Bases de Datos',
         content: [
-          'La exportación genera un archivo script con extensión .sql que contiene la estructura (instrucciones CREATE TABLE) y los datos (instrucciones INSERT INTO).',
-          'Permite preservar la integridad de la base de datos antes de realizar cambios estructurales profundos.'
+          'La importación permite restaurar tablas, estructuras DDL y volcados de datos DML guardados previamente en archivos .sql.'
         ],
-        keyPoints: [
-          'Método Rápido: Exporta todas las tablas en formato SQL estándar.',
-          'Método Personalizado: Permite elegir tablas específicas, agregar DROP TABLE IF EXISTS y personalizar el conjunto de caracteres.',
-          'Es indispensable deshabilitar temporalmente la verificación de llaves foráneas en dumps extensos.'
+        steps: [
+          {
+            stepNumber: 1,
+            title: 'Iniciar servicios XAMPP',
+            description: 'Iniciar Apache y MySQL desde el XAMPP Control Panel.',
+            image: '/img/wb2_img1.png'
+          },
+          {
+            stepNumber: 2,
+            title: 'Acceder a phpMyAdmin',
+            description: 'Ingresar a http://localhost/phpmyadmin/ (Usuario: root, Contraseña: vacía).'
+          },
+          {
+            stepNumber: 3,
+            title: 'Crear Base de Datos receptora',
+            description: 'Ir a "Bases de datos", asignar nombre (ej. pruebawb2 o learning_db) y hacer clic en "Crear".',
+            image: '/img/wb2_img2.png'
+          },
+          {
+            stepNumber: 4,
+            title: 'Verificar creación',
+            description: 'Confirmar que la base de datos aparezca en el panel lateral izquierdo.'
+          },
+          {
+            stepNumber: 5,
+            title: 'Seleccionar archivo .sql',
+            description: 'Ingresar a la pestaña "IMPORTAR" y hacer clic en "Seleccionar archivo" para cargar el archivo SQL.',
+            image: '/img/wb2_img3.png'
+          },
+          {
+            stepNumber: 6,
+            title: 'Ejecutar Importación',
+            description: 'Desplazarse al final de la página y presionar el botón "Importar".'
+          },
+          {
+            stepNumber: 7,
+            title: 'Confirmar resultado',
+            description: 'Verificar el mensaje ¡IMPORTADO CORRECTAMENTE! y comprobar que las tablas aparezcan listadas.',
+            image: '/img/wb2_img4.png'
+          }
         ]
       },
       {
-        title: '2. Importación y Restauración',
+        title: '2. Proceso de Exportación (Respaldo SQL)',
         content: [
-          'La importación lee el script SQL y ejecuta secuencialmente todas las consultas para regenerar las tablas y poblar las filas.',
-          'Si la base de datos de destino no existe, debe crearse previamente o incluir la sentencia CREATE DATABASE al inicio del archivo.'
+          'La exportación genera un script completo con sentencias CREATE TABLE e INSERT INTO.'
         ],
-        syntax: '# Exportar desde consola de comandos (mysqldump)\nmysqldump -u root -p wb_hospital > backup_hospital.sql\n\n# Importar desde consola de comandos (mysql)\nmysql -u root -p wb_hospital < backup_hospital.sql',
-        codeExample: `-- Ajuste de verificación de claves foráneas durante la restauración
-SET FOREIGN_KEY_CHECKS = 0;
--- Ejecución del script de restauración aquí...
-SET FOREIGN_KEY_CHECKS = 1;`
+        steps: [
+          {
+            stepNumber: 1,
+            title: 'Configurar Exportación',
+            description: 'Seleccionar la base de datos, hacer clic en "EXPORTAR", elegir Método rápido y Formato SQL.',
+            image: '/img/wb2_img5.png'
+          },
+          {
+            stepNumber: 2,
+            title: 'Ejecutar Exportación',
+            description: 'Presionar "Exportar". El navegador descargará automáticamente el archivo .sql.'
+          },
+          {
+            stepNumber: 3,
+            title: 'Verificar contenido del respaldo',
+            description: 'Abrir el archivo descargado en un editor de texto y confirmar las sentencias DDL y DML.',
+            image: '/img/wb2_img6.png'
+          }
+        ]
       }
     ],
-    exercises: [
-      {
-        id: 'wb2-ex1',
-        title: 'Script de Respaldo de Tablas del Sistema',
-        description: 'Simula el procedimiento para verificar el estado de las tablas antes de generar una exportación de respaldo.',
-        difficulty: 'Fácil',
-        initialQuery: 'SHOW TABLES;',
-        solutionQuery: 'SHOW TABLES;\nSELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE();',
-        expectedResultNote: 'Retorna la lista completa de tablas activas en el esquema seleccionado.'
-      }
-    ]
+    exercises: [] // Sin ejercicios prácticos SQL en las instrucciones
   },
   {
     id: 3,
     slug: 'wb3-ddl-dml',
-    title: 'Workbook 3: DDL y DML en MySQL',
+    title: 'Workbook 3: DDL y DML MySQL',
     badgeText: 'WB3 • Tablas y Datos',
     iconName: 'Table',
-    description: 'Definición de Esquemas (CREATE, ALTER, DROP, TRUNCATE) y Manipulación de Datos (INSERT, UPDATE, DELETE, SELECT) con modelo de Hospital.',
+    description: 'Definición de Lenguaje de Estructura (CREATE, ALTER, DROP, TRUNCATE, Constraints) y Manipulación (INSERT, UPDATE, DELETE) basado en el Modelo Hospitalario.',
     category: 'Modelado & DDL',
     requiresSqlConsole: true,
     theory: [
       {
-        title: '1. Lenguaje de Definición de Datos (DDL)',
+        title: '1. DDL - Lenguaje de Definición de Datos',
         content: [
-          'El DDL permite crear, alterar y eliminar la estructura de la base de datos y sus restricciones (Constraints).',
-          'Restricciones soportadas: PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK, DEFAULT.'
+          'Sentencias empleadas para crear, alterar y eliminar objetos del motor de base de datos.'
+        ],
+        steps: [
+          {
+            stepNumber: 1,
+            title: 'Modelo Relacional Hospitalario DDL',
+            description: 'Diagrama Entidad-Relación y tablas del modelo de base de datos del hospital.',
+            image: '/img/wb3_img1.png'
+          }
         ],
         tables: {
-          headers: ['Comando DDL', 'Propósito', 'Ejemplo'],
+          headers: ['Comando', 'Descripción general', 'Sintaxis de ejemplo'],
           rows: [
-            ['CREATE TABLE', 'Crea una nueva tabla con tipos de datos y llaves', 'CREATE TABLE MEDICO (id INT PRIMARY KEY...);'],
-            ['ALTER TABLE', 'Agrega, modifica o elimina columnas o llaves', 'ALTER TABLE MEDICO ADD email VARCHAR(100);'],
-            ['DROP TABLE', 'Elimina permanentemente una tabla y su contenido', 'DROP TABLE IF EXISTS TEMPORAL;'],
-            ['TRUNCATE TABLE', 'Elimina todas las filas reiniciando autoincrementales', 'TRUNCATE TABLE BITACORA;']
+            ['CREATE TABLE', 'Crea una nueva tabla', 'CREATE TABLE MEDICO (id INT PRIMARY KEY, nombre VARCHAR(100));'],
+            ['ALTER TABLE', 'Modifica la estructura de una tabla', 'ALTER TABLE PACIENTE ADD email VARCHAR(100);'],
+            ['DROP TABLE', 'Elimina permanentemente una tabla', 'DROP TABLE IF EXISTS TEMPORAL;'],
+            ['TRUNCATE TABLE', 'Vacía todos los registros de una tabla', 'TRUNCATE TABLE INTERNADO;']
           ]
         }
       },
       {
-        title: '2. Lenguaje de Manipulación de Datos (DML)',
+        title: '2. DML - Lenguaje de Manipulación de Datos',
         content: [
-          'DML se encarga de gestionar la información dentro de las tablas existentes.',
-          'Comandos principales: INSERT (crear filas), UPDATE (modificar datos con cláusula WHERE), DELETE (eliminar registros con WHERE).'
+          'Sentencias para poblar, modificar y borrar filas individuales o masivas.'
         ],
-        syntax: 'INSERT INTO MEDICO (nombre, especialidad, telefono) VALUES (\'Dr. Juan Pérez\', \'Cardiología\', \'77712345\');\n\nUPDATE MEDICO SET telefono = \'77799999\' WHERE id_medico = 1;\n\nDELETE FROM MEDICO WHERE id_medico = 5;',
-        codeExample: `-- Modelo de Sistema Hospitalario
+        syntax: 'INSERT INTO HOSPITAL (id_Hospital, nombre, direccion) VALUES (1, \'Hospital Obrero\', \'La Paz\');\n\nUPDATE PACIENTE SET direccion = \'Av. Montes\' WHERE id_paciente = 7;\n\nDELETE FROM MEDICO WHERE id_medico = 20;',
+        codeExample: `-- Script DDL Inicial del Modelo Hospitalario
 CREATE TABLE HOSPITAL (
-    id_hospital INT AUTO_INCREMENT PRIMARY KEY,
+    id_Hospital INT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
-    direccion VARCHAR(150)
+    direccion VARCHAR(255)
 );
 
 CREATE TABLE MEDICO (
-    id_medico INT AUTO_INCREMENT PRIMARY KEY,
+    id_medico INT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
-    especialidad VARCHAR(80),
-    telefono VARCHAR(15)
+    direccion VARCHAR(255),
+    telefono VARCHAR(20),
+    ci VARCHAR(20) UNIQUE,
+    especialidad VARCHAR(100)
+);
+
+CREATE TABLE PACIENTE (
+    id_paciente INT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    direccion VARCHAR(255),
+    telefono VARCHAR(20),
+    ci VARCHAR(20) UNIQUE
 );`
       }
     ],
     exercises: [
       {
-        id: 'wb3-ex1',
-        title: 'Consulta de Médicos y Especialidades',
-        description: 'Escribe una consulta DML para listar todos los médicos ordenados alfabéticamente por su especialidad.',
+        id: 'wb3-ddl-ex1',
+        title: 'DDL Ej. 1: Agregar columna email a PACIENTE',
+        description: 'Agrega la columna email de tipo VARCHAR(100) a la tabla PACIENTE.',
         difficulty: 'Fácil',
-        initialQuery: 'SELECT id_medico, nombre, especialidad, telefono FROM MEDICO ORDER BY especialidad ASC;',
-        solutionQuery: 'SELECT id_medico, nombre, especialidad, telefono FROM MEDICO ORDER BY especialidad ASC;',
-        expectedResultNote: 'Retorna la lista de médicos agrupada/ordenada por especialidad.',
-        targetTable: 'MEDICO'
+        initialQuery: 'ALTER TABLE PACIENTE ADD email VARCHAR(100);',
+        solutionQuery: 'ALTER TABLE PACIENTE ADD email VARCHAR(100);',
+        expectedResultNote: 'Agrega la columna email al esquema PACIENTE.'
       },
       {
-        id: 'wb3-ex2',
-        title: 'Inserción de Nuevo Registro con Constraint',
-        description: 'Inserta un nuevo registro en la tabla PACIENTE asegurando cumplir las restricciones NOT NULL.',
+        id: 'wb3-ddl-ex3',
+        title: 'DDL Ej. 3: Renombrar columna ci a documento_identidad',
+        description: 'Renombra la columna ci de la tabla MEDICO por documento_identidad.',
         difficulty: 'Intermedio',
-        initialQuery: 'INSERT INTO PACIENTE (nombre, ci, direccion, telefono) VALUES (\'Carlos Mamani\', \'8839201\', \'Av. 16 de Julio #400\', \'71234567\');',
-        solutionQuery: 'INSERT INTO PACIENTE (nombre, ci, direccion, telefono) VALUES (\'Carlos Mamani\', \'8839201\', \'Av. 16 de Julio #400\', \'71234567\');\nSELECT * FROM PACIENTE WHERE ci = \'8839201\';',
-        expectedResultNote: 'Muestra 1 fila afectada e insertada en la tabla PACIENTE.',
-        targetTable: 'PACIENTE'
+        initialQuery: 'ALTER TABLE MEDICO RENAME COLUMN ci TO documento_identidad;',
+        solutionQuery: 'ALTER TABLE MEDICO RENAME COLUMN ci TO documento_identidad;',
+        expectedResultNote: 'Renombra la columna en MySQL 8.0+.'
+      },
+      {
+        id: 'wb3-dml-ex1',
+        title: 'DML Ej. 1: Insertar nuevo hospital',
+        description: 'Inserta un nuevo hospital con ID 21 y nombre "Hospital San Gabriel".',
+        difficulty: 'Fácil',
+        initialQuery: 'INSERT INTO HOSPITAL (id_Hospital, nombre, direccion) VALUES (21, \'Hospital San Gabriel\', \'La Paz\');',
+        solutionQuery: 'INSERT INTO HOSPITAL (id_Hospital, nombre, direccion) VALUES (21, \'Hospital San Gabriel\', \'La Paz\');\nSELECT * FROM HOSPITAL WHERE id_Hospital = 21;',
+        expectedResultNote: 'Inserta 1 registro en la tabla HOSPITAL.'
+      },
+      {
+        id: 'wb3-dml-ex10',
+        title: 'DML Ej. 10: Contar médicos por hospital',
+        description: 'Cuenta cuántos médicos están asignados a cada hospital.',
+        difficulty: 'Intermedio',
+        initialQuery: 'SELECT id_Hospital, COUNT(*) AS cantidad_medicos FROM TRABAJA GROUP BY id_Hospital;',
+        solutionQuery: 'SELECT id_Hospital, COUNT(*) AS cantidad_medicos FROM TRABAJA GROUP BY id_Hospital;',
+        expectedResultNote: 'Retorna el resumen de conteo agrupado.'
       }
     ]
   },
@@ -184,54 +323,85 @@ CREATE TABLE MEDICO (
     title: 'Workbook 4: Programación Procedural - Funciones',
     badgeText: 'WB4 • Stored Functions',
     iconName: 'Code2',
-    description: 'Construcción de Funciones Almacenadas (STORED FUNCTIONS), sintaxis DELIMITER, RETURNS, DETERMINISTIC y declaración de variables.',
+    description: 'Construcción de Funciones Almacenadas en MySQL, uso de DELIMITER, RETURNS, DETERMINISTIC y declaración de variables locales.',
     category: 'Programación Procedural',
     requiresSqlConsole: true,
     theory: [
       {
-        title: '1. Concepto y Reglas de las Funciones Almacenadas',
+        title: '1. Definición y Reglas de las Funciones Almacenadas',
         content: [
-          'Una Función Almacenada es una rutina codificada en lenguaje SQL procedural que acepta parámetros de entrada (IN) y OBLIGATORIAMENTE retorna un valor escalar mediante la cláusula RETURN.',
-          'Pueden invocarse directamente dentro de sentencias SELECT, WHERE y HAVING.'
+          'Una función almacenada es un bloque procedural precompilado que acepta parámetros de entrada (IN) y retorna OBLIGATORIAMENTE un único valor mediante RETURN.',
+          'En MySQL todos los parámetros de una función son siempre de entrada (IN).'
         ],
-        keyPoints: [
-          'Cambio de Delimitador: Se utiliza DELIMITER $$ para evitar que el compilador interprete los punto y coma (;) internos.',
-          'DETERMINISTIC / READS SQL DATA: Cláusulas obligatorias en MySQL 8 para indicar la naturaleza del resultado de la función.',
-          'Variables locales: Se declaran con DECLARE variable TIPO DEFAULT valor;'
-        ]
-      },
-      {
-        title: '2. Sintaxis y Ejemplo Estructurado',
-        content: [
-          'Las funciones permiten encapsular cálculos complejos o búsquedas frecuentes.'
-        ],
-        syntax: 'DELIMITER $$\nCREATE FUNCTION fn_obtener_nombre_hospital(p_id INT)\nRETURNS VARCHAR(100)\nDETERMINISTIC\nREADS SQL DATA\nBEGIN\n    DECLARE v_nombre VARCHAR(100);\n    SELECT nombre INTO v_nombre FROM HOSPITAL WHERE id_hospital = p_id LIMIT 1;\n    RETURN IFNULL(v_nombre, \'No Encontrado\');\nEND $$\nDELIMITER ;',
-        codeExample: `-- Invocación de la función dentro de una consulta SQL
-SELECT id_hospital, fn_obtener_nombre_hospital(id_hospital) AS hospital_nombre 
-FROM HOSPITAL;`
+        tables: {
+          headers: ['Instrucción', 'Sintaxis', 'Ejemplo'],
+          rows: [
+            ['DECLARE', 'DECLARE variable tipo;', 'DECLARE v_nombre VARCHAR(100);'],
+            ['SET', 'SET variable = expresión;', 'SET v_total = 10 + 5;'],
+            ['IF THEN ELSE', 'IF cond THEN ... ELSE ... END IF;', 'IF v_nota >= 51 THEN SET v_est=\'Aprobado\'; END IF;'],
+            ['SELECT INTO', 'SELECT col INTO var FROM tabla...', 'SELECT nombre INTO v_nombre FROM MEDICO WHERE id=1;']
+          ]
+        },
+        syntax: 'DELIMITER $$\nCREATE FUNCTION nombre_funcion(p_param INT)\nRETURNS VARCHAR(100)\nDETERMINISTIC\nBEGIN\n    DECLARE v_resultado VARCHAR(100);\n    -- Código de la función\n    RETURN v_resultado;\nEND $$\nDELIMITER ;',
+        codeExample: `-- Ejemplo Base: Obtener nombre de un hospital por su ID
+DELIMITER $$
+CREATE FUNCTION nombre_hospital (p_id_hospital INT)
+RETURNS VARCHAR(100)
+DETERMINISTIC
+BEGIN
+    DECLARE v_nombre VARCHAR(100);
+    SELECT nombre INTO v_nombre FROM HOSPITAL WHERE id_Hospital = p_id_hospital;
+    RETURN v_nombre;
+END $$
+DELIMITER ;
+
+SELECT nombre_hospital(1) AS hospital_nombre;`
       }
     ],
     exercises: [
       {
-        id: 'wb4-ex1',
-        title: 'Función: Conteo de Médicos por Hospital',
-        description: 'Crea una función `fn_contar_medicos_hospital(p_id_hospital INT)` que retorne el total de médicos asignados a dicho hospital.',
-        difficulty: 'Intermedio',
+        id: 'wb4-ex2',
+        title: 'Función: Obtener nombre de médico por ID',
+        description: 'Crea la función `nombre_medico(p_id_medico INT)` que devuelva el nombre completo del médico.',
+        difficulty: 'Fácil',
         initialQuery: `DELIMITER $$
-CREATE FUNCTION fn_contar_medicos_hospital(p_id INT)
-RETURNS INT
+CREATE FUNCTION nombre_medico(p_id_medico INT) 
+RETURNS VARCHAR(100) 
 DETERMINISTIC
-READS SQL DATA
 BEGIN
-    DECLARE v_total INT DEFAULT 0;
-    SELECT COUNT(*) INTO v_total FROM TRABAJA WHERE id_hospital = p_id;
-    RETURN v_total;
+    DECLARE v_nombre VARCHAR(100);
+    SELECT nombre INTO v_nombre FROM MEDICO WHERE id_medico = p_id_medico;
+    RETURN v_nombre;
 END $$
 DELIMITER ;
 
-SELECT fn_contar_medicos_hospital(1) AS total_medicos;`,
-        solutionQuery: `SELECT fn_contar_medicos_hospital(1) AS total_medicos;`,
-        expectedResultNote: 'Retorna un valor numérico escalar indicando el número de médicos.'
+SELECT nombre_medico(1);`,
+        solutionQuery: `SELECT nombre_medico(1) AS nombre_doctor;`,
+        expectedResultNote: 'Retorna el nombre del médico escalar.'
+      },
+      {
+        id: 'wb4-ex8',
+        title: 'Función: Verificar si un médico es Cardiólogo',
+        description: 'Retorna "Si" o "No" según si la especialidad del médico es Cardiología.',
+        difficulty: 'Intermedio',
+        initialQuery: `DELIMITER $$
+CREATE FUNCTION es_cardiologo(p_id_medico INT) 
+RETURNS VARCHAR(2) 
+DETERMINISTIC
+BEGIN
+    DECLARE v_especialidad VARCHAR(100);
+    SELECT especialidad INTO v_especialidad FROM MEDICO WHERE id_medico = p_id_medico;
+    IF v_especialidad = 'Cardiologia' THEN 
+        RETURN 'Si'; 
+    ELSE 
+        RETURN 'No'; 
+    END IF;
+END $$
+DELIMITER ;
+
+SELECT es_cardiologo(1);`,
+        solutionQuery: `SELECT es_cardiologo(1) AS es_cardiologo;`,
+        expectedResultNote: 'Retorna "Si" o "No".'
       }
     ]
   },
@@ -241,59 +411,89 @@ SELECT fn_contar_medicos_hospital(1) AS total_medicos;`,
     title: 'Workbook 5: Procedimientos Almacenados',
     badgeText: 'WB5 • Stored Procedures',
     iconName: 'Cpu',
-    description: 'Creación de Stored Procedures, parámetros IN, OUT, INOUT, control de flujo (IF, CASE) y manejo de excepciones con DECLARE EXIT HANDLER.',
+    description: 'Creación de Procedimientos Almacenados, modos de parámetro IN, OUT, INOUT, manejo de excepciones con DECLARE EXIT HANDLER y ejercicios recreativos.',
     category: 'Programación Procedural',
     requiresSqlConsole: true,
     theory: [
       {
-        title: '1. Parámetros y Control en Procedimientos',
+        title: '1. Parámetros y Estructura en MySQL',
         content: [
-          'A diferencia de las funciones, los procedimientos almacenados (STORED PROCEDURES) se invocan con la sentencia CALL y pueden retornar múltiples conjuntos de datos o valores mediante parámetros OUT e INOUT.',
-          'Son ideales para encapsular lógica de negocio compleja, auditorías y transacciones.'
+          'Un procedimiento almacenado ejecuta tareas complejas, no requiere retornar un valor escalar y se invoca mediante CALL.',
+          'Soporta modos IN, OUT e INOUT.'
         ],
         tables: {
-          headers: ['Tipo de Parámetro', 'Dirección', 'Descripción'],
+          headers: ['Modo', 'Descripción', 'Ejemplo de declaración'],
           rows: [
-            ['IN', 'Entrada (Default)', 'Pasa un valor al procedimiento. No puede modificarse hacia el exterior.'],
-            ['OUT', 'Salida', 'Devuelve un valor calculado hacia la variable del llamador.'],
-            ['INOUT', 'Entrada y Salida', 'Recibe un valor inicial, lo modifica dentro de la rutina y devuelve el nuevo estado.']
+            ['IN', 'Parámetro de Entrada (Default)', 'IN p_id INT'],
+            ['OUT', 'Parámetro de Salida', 'OUT p_total INT'],
+            ['INOUT', 'Entrada y Salida modificable', 'INOUT p_contador INT']
           ]
-        }
-      },
-      {
-        title: '2. Manejo de Excepciones y Simulación de Consola',
-        content: [
-          'En MySQL no existe DBMS_OUTPUT como en Oracle, por lo que las salidas en consola se proyectan mediante consultas SELECT \'Mensaje\' AS Resultado;.',
-          'Las excepciones se capturan con DECLARE EXIT HANDLER FOR SQLEXCEPTION.'
-        ],
-        syntax: 'DELIMITER $$\nCREATE PROCEDURE sp_registrar_internacion(\n    IN p_id_paciente INT,\n    IN p_id_hospital INT,\n    OUT p_codigo_respuesta INT\n)\nBEGIN\n    DECLARE EXIT HANDLER FOR SQLEXCEPTION\n    BEGIN\n        SET p_codigo_respuesta = -1; -- Error\n        ROLLBACK;\n    END;\n    \n    START TRANSACTION;\n    INSERT INTO INTERNADO (id_paciente, id_hospital, fecha_ingreso) \n    VALUES (p_id_paciente, p_id_hospital, NOW());\n    SET p_codigo_respuesta = 1; -- Éxito\n    COMMIT;\nEND $$\nDELIMITER ;',
-        codeExample: `-- Invocación del procedimiento almacenado
-CALL sp_registrar_internacion(1, 2, @resultado);
-SELECT @resultado AS codigo_respuesta;`
+        },
+        syntax: 'DELIMITER $$\nCREATE PROCEDURE sp_contar_hospitales_medico (\n    IN p_medico_id INT, \n    OUT p_total INT\n)\nBEGIN\n    SELECT COUNT(*) INTO p_total\n    FROM TRABAJA\n    WHERE id_medico = p_medico_id;\nEND $$\nDELIMITER ;',
+        codeExample: `-- Invocación con variable de sesión de salida
+CALL sp_contar_hospitales_medico(1, @total);
+SELECT @total AS total_hospitales;`
       }
     ],
     exercises: [
       {
         id: 'wb5-ex1',
-        title: 'Procedimiento de Enmascaramiento de Datos de Médicos',
-        description: 'Crea e invoca un procedimiento `sp_obtener_medico_enmascarado` que retorne el teléfono oculto parcialmente por privacidad.',
-        difficulty: 'Avanzado',
+        title: 'SP: Enmascarar teléfono de un médico',
+        description: 'Crea e invoca un procedimiento `mostrar_medico_enmascarado` que oculte los primeros dígitos del teléfono.',
+        difficulty: 'Intermedio',
         initialQuery: `DELIMITER $$
-CREATE PROCEDURE sp_obtener_medico_enmascarado(IN p_id INT)
+CREATE PROCEDURE mostrar_medico_enmascarado(IN p_id_medico INT)
 BEGIN
-    SELECT 
-        id_medico,
-        nombre,
-        especialidad,
-        CONCAT(LEFT(telefono, 3), '****') AS telefono_oculto
-    FROM MEDICO
-    WHERE id_medico = p_id;
-END $$
+    DECLARE v_nombre VARCHAR(100);
+    DECLARE v_telefono VARCHAR(20);
+    
+    SELECT nombre, telefono INTO v_nombre, v_telefono
+    FROM MEDICO WHERE id_medico = p_id_medico;
+    
+    IF v_nombre IS NOT NULL THEN
+        SELECT v_nombre AS Nombre, CONCAT('******', RIGHT(v_telefono, 2)) AS Telefono;
+    ELSE
+        SELECT 'Médico no encontrado.' AS Mensaje;
+    END IF;
+END$$
 DELIMITER ;
 
-CALL sp_obtener_medico_enmascarado(1);`,
-        solutionQuery: `CALL sp_obtener_medico_enmascarado(1);`,
-        expectedResultNote: 'Muestra los datos del médico con los últimos 4 dígitos del teléfono reemplazados por asteriscos.'
+CALL mostrar_medico_enmascarado(1);`,
+        solutionQuery: `CALL mostrar_medico_enmascarado(1);`,
+        expectedResultNote: 'Retorna el teléfono con asteriscos de enmascaramiento.'
+      },
+      {
+        id: 'wb5-rec1',
+        title: 'Ejercicio Recreativo: Secuencia Tribonacci de Turnos',
+        description: 'Genera una tabla de 20 registros con la secuencia de Tribonacci para asignar turnos médicos.',
+        difficulty: 'Avanzado',
+        initialQuery: `DELIMITER $$
+CREATE PROCEDURE generar_turnos_tribonacci()
+BEGIN
+    DECLARE v_contador INT DEFAULT 1;
+    DECLARE v_a INT DEFAULT 0;
+    DECLARE v_b INT DEFAULT 1;
+    DECLARE v_c INT DEFAULT 1;
+    DECLARE v_siguiente INT;
+    DECLARE v_nombre VARCHAR(50);
+    
+    DROP TABLE IF EXISTS TURNOS_TRIBONACCI;
+    CREATE TABLE TURNOS_TRIBONACCI (No_Turno INT, Medico VARCHAR(50));
+    
+    WHILE v_contador <= 20 DO
+        SET v_nombre = IF(v_contador % 2 = 0, 'Dra. Grey', 'Dr. House');
+        INSERT INTO TURNOS_TRIBONACCI VALUES (v_a, v_nombre);
+        SET v_siguiente = v_a + v_b + v_c;
+        SET v_a = v_b; v_b = v_c; v_c = v_siguiente;
+        SET v_contador = v_contador + 1;
+    END WHILE;
+    SELECT * FROM TURNOS_TRIBONACCI;
+END$$
+DELIMITER ;
+
+CALL generar_turnos_tribonacci();`,
+        solutionQuery: `CALL generar_turnos_tribonacci();`,
+        expectedResultNote: 'Pobla la tabla con la secuencia de Tribonacci.'
       }
     ]
   },
@@ -303,60 +503,57 @@ CALL sp_obtener_medico_enmascarado(1);`,
     title: 'Workbook 6: Cursores',
     badgeText: 'WB6 • Iteración de Filas',
     iconName: 'ListOrdered',
-    description: 'Procesamiento registro a registro con Cursores en MySQL: DECLARE CURSOR, HANDLER FOR NOT FOUND, OPEN, FETCH, LOOP, LEAVE y CLOSE.',
+    description: 'Procesamiento registro a registro con Cursores en MySQL: DECLARE CURSOR, HANDLER FOR NOT FOUND, OPEN, FETCH INTO, LOOP y CLOSE.',
     category: 'Programación Procedural',
     requiresSqlConsole: true,
     theory: [
       {
-        title: '1. Ciclo de Vida de un Cursor',
+        title: '1. Ciclo de Vida del Cursor en MySQL',
         content: [
-          'Un cursor permite recorrer el conjunto de resultados de una consulta SELECT fila por fila para aplicar procesamiento secuencial.',
-          'En MySQL los cursores son de solo lectura (READ ONLY) y de avance rápido (FORWARD ONLY).'
+          'Un cursor es una estructura que permite recorrer fila por fila el resultado de una consulta SELECT dentro de un procedimiento almacenado.'
         ],
         keyPoints: [
-          '1. DECLARE CURSOR FOR: Define la consulta SELECT asociada.',
-          '2. DECLARE CONTINUE HANDLER FOR NOT FOUND: Define el flag de término cuando el cursor alcanza la última fila.',
-          '3. OPEN cursor: Evalúa la consulta y asigna el puntero inicial.',
-          '4. FETCH cursor INTO vars: Extrae la fila actual y avanza el puntero.',
-          '5. CLOSE cursor: Libera la memoria consumida por el cursor.'
-        ]
-      },
-      {
-        title: '2. Sintaxis Estándar del Bucle LOOP',
-        content: [
-          'Es fundamental utilizar una estructura de control con etiqueta y comprobación de salida mediante LEAVE.'
+          '1. DECLARE cursor_name CURSOR FOR select_statement;',
+          '2. DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_fin = 1;',
+          '3. OPEN cursor_name;',
+          '4. FETCH cursor_name INTO var1, var2;',
+          '5. CLOSE cursor_name;'
         ],
-        syntax: 'DELIMITER $$\nCREATE PROCEDURE sp_listar_hospitales_cursor()\nBEGIN\n    DECLARE v_done INT DEFAULT 0;\n    DECLARE v_id INT;\n    DECLARE v_nombre VARCHAR(100);\n    \n    -- Declaración del cursor\n    DECLARE cur_hospital CURSOR FOR SELECT id_hospital, nombre FROM HOSPITAL;\n    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;\n    \n    OPEN cur_hospital;\n    \n    read_loop: LOOP\n        FETCH cur_hospital INTO v_id, v_nombre;\n        IF v_done = 1 THEN\n            LEAVE read_loop;\n        END IF;\n        -- Procesar fila (ej: imprimir o insertar en bitácora)\n    END LOOP read_loop;\n    \n    CLOSE cur_hospital;\nEND $$\nDELIMITER ;',
-        codeExample: `CALL sp_listar_hospitales_cursor();`
+        syntax: 'DELIMITER //\nCREATE PROCEDURE ej_teoria_cursor()\nBEGIN\n    DECLARE v_nombre VARCHAR(100);\n    DECLARE fin INT DEFAULT 0;\n    DECLARE c_hosp CURSOR FOR SELECT nombre FROM HOSPITAL;\n    DECLARE CONTINUE HANDLER FOR NOT FOUND SET fin = 1;\n    \n    OPEN c_hosp;\n    bucle: LOOP\n        FETCH c_hosp INTO v_nombre;\n        IF fin = 1 THEN LEAVE bucle; END IF;\n        SELECT CONCAT(\'Hospital: \', v_nombre);\n    END LOOP bucle;\n    CLOSE c_hosp;\nEND //\nDELIMITER ;',
+        codeExample: `CALL ej_teoria_cursor();`
       }
     ],
     exercises: [
       {
         id: 'wb6-ex1',
-        title: 'Cursor para Reporte Sintetizado de Pacientes por Ciudad',
-        description: 'Implementa un procedimiento iterativo con cursor que recorra los pacientes filtrando los que residen en la ciudad de "El Alto".',
+        title: 'Cursor: Médicos de Cardiología con teléfono',
+        description: 'Itera registro a registro con un cursor para listar el nombre y teléfono de todos los médicos de Cardiología.',
         difficulty: 'Avanzado',
-        initialQuery: `DELIMITER $$
-CREATE PROCEDURE sp_pacientes_el_alto()\nBEGIN
-    DECLARE v_fin INT DEFAULT 0;
+        initialQuery: `DELIMITER //
+CREATE PROCEDURE sp_ejercicio1()
+BEGIN
     DECLARE v_nombre VARCHAR(100);
-    DECLARE cur_pacientes CURSOR FOR SELECT nombre FROM PACIENTE WHERE direccion LIKE '%El Alto%';
-    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_fin = 1;
+    DECLARE v_telefono VARCHAR(20);
+    DECLARE fin INT DEFAULT 0;
     
-    OPEN cur_pacientes;
+    DECLARE c_medicos CURSOR FOR
+        SELECT nombre, telefono FROM MEDICO WHERE especialidad = 'Cardiología';
+        
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET fin = 1;
+    
+    OPEN c_medicos;
     bucle: LOOP
-        FETCH cur_pacientes INTO v_nombre;
-        IF v_fin = 1 THEN
-            LEAVE bucle;
-        END IF;
+        FETCH c_medicos INTO v_nombre, v_telefono;
+        IF fin = 1 THEN LEAVE bucle; END IF;
+        SELECT CONCAT('Médico: ', v_nombre, ' - Tel: ', v_telefono) AS salida;
     END LOOP bucle;
-    CLOSE cur_pacientes;
-END $$
+    CLOSE c_medicos;
+END //
 DELIMITER ;
 
-SELECT nombre, direccion FROM PACIENTE WHERE direccion LIKE '%El Alto%';`,
-        solutionQuery: `SELECT nombre, direccion FROM PACIENTE WHERE direccion LIKE '%El Alto%';`,
-        expectedResultNote: 'Retorna las filas de pacientes coincidentes procesadas secuencialmente.'
+CALL sp_ejercicio1();`,
+        solutionQuery: `CALL sp_ejercicio1();`,
+        expectedResultNote: 'Recorre iterativamente cada médico formateando el resultado.'
       }
     ]
   },
@@ -366,54 +563,47 @@ SELECT nombre, direccion FROM PACIENTE WHERE direccion LIKE '%El Alto%';`,
     title: 'Workbook 7: Transacciones',
     badgeText: 'WB7 • ACID & Control',
     iconName: 'GitCommit',
-    description: 'Gestión de la integridad transaccional (ACID), comandos START TRANSACTION, COMMIT, ROLLBACK y puntos de restauración con SAVEPOINT.',
+    description: 'Gestión de la integridad transaccional (ACID), comandos START TRANSACTION, COMMIT, ROLLBACK y puntos de control SAVEPOINT.',
     category: 'Programación Procedural',
     requiresSqlConsole: true,
     theory: [
       {
         title: '1. Principios ACID y Control Transaccional',
         content: [
-          'Una Transacción es una unidad lógica de trabajo que consta de una o más sentencias SQL ejecutadas de forma atómica.',
-          'Las transacciones garantizan los principios ACID: Atomicidad, Consistencia, Aislamiento (Isolation) y Durabilidad.'
+          'Una transacción es una unidad lógica de trabajo indivisible garantizada por el motor InnoDB de MySQL.'
         ],
         tables: {
-          headers: ['Comando', 'Función', 'Efecto en la Base de Datos'],
+          headers: ['Instrucción', 'Propósito', 'Efecto'],
           rows: [
-            ['START TRANSACTION', 'Inicia una nueva unidad transaccional', 'Deshabilita el autocommit temporal para la sesión.'],
-            ['COMMIT', 'Confirma y guarda permanentemente los cambios', 'Escribe de forma duradera en el motor InnoDB.'],
-            ['ROLLBACK', 'Cancela y revierte todos los cambios hechos', 'Restaura las filas al estado previo al START TRANSACTION.'],
-            ['SAVEPOINT nombre', 'Establece un punto intermedio de control', 'Permite hacer ROLLBACK TO SAVEPOINT parcial.']
+            ['START TRANSACTION / BEGIN', 'Inicia la transacción', 'Deshabilita el autocommit temporal.'],
+            ['COMMIT', 'Guarda permanentemente', 'Escribe los cambios en disco.'],
+            ['ROLLBACK', 'Cancela y revierte', 'Restaura la BD al estado inicial.'],
+            ['SAVEPOINT nombre', 'Guarda punto intermedio', 'Permite ROLLBACK TO SAVEPOINT parcial.']
           ]
-        }
-      },
-      {
-        title: '2. Ejemplo de Transacción Completa con Savepoint',
-        content: [
-          'Los puntos de control evitan deshacer operaciones valiosas anteriores dentro de la misma transacción.'
-        ],
-        syntax: 'START TRANSACTION;\n\nINSERT INTO MEDICO (nombre, especialidad, telefono) VALUES (\'Dr. Roberto Vaca\', \'Pediatría\', \'78912345\');\nSET @id_medico_nuevo = LAST_INSERT_ID();\n\nSAVEPOINT sp_medico_creado;\n\n-- Intento de asignación a hospital\nINSERT INTO TRABAJA (id_medico, id_hospital) VALUES (@id_medico_nuevo, 1);\n\n-- Si ocurre un problema en la asignación:\nROLLBACK TO SAVEPOINT sp_medico_creado;\n\n-- Confirmar únicamente la creación del médico\nCOMMIT;',
+        },
+        syntax: 'START TRANSACTION;\nINSERT INTO PACIENTE (id_paciente, nombre, ci) VALUES (21, \'Raúl Chávez\', \'2000021\');\nCOMMIT;',
         codeExample: `START TRANSACTION;
-UPDATE MEDICO SET telefono = '70000001' WHERE id_medico = 1;
-ROLLBACK;
-SELECT id_medico, telefono FROM MEDICO WHERE id_medico = 1;`
+INSERT INTO ATIENDE (id_paciente, id_medico, fecha) VALUES (8, 4, '2026-08-03');
+SAVEPOINT punto_guardado;
+INSERT INTO INTERNADO (id_Hospital, id_paciente, fecha) VALUES (16, 8, '2026-08-03'); 
+ROLLBACK TO punto_guardado;
+COMMIT;`
       }
     ],
     exercises: [
       {
-        id: 'wb7-ex1',
-        title: 'Simulación de Asignación Transaccional con Rollback',
-        description: 'Prueba una transacción que intente actualizar la dirección de un hospital y luego ejecute un ROLLBACK para comprobar la persistencia de datos.',
+        id: 'wb7-ex2',
+        title: 'Transacción: Asignar médico y deshacer con ROLLBACK',
+        description: 'Prueba la reversión completa de una asignación en la tabla TRABAJA.',
         difficulty: 'Intermedio',
         initialQuery: `START TRANSACTION;
-UPDATE HOSPITAL SET direccion = 'Nueva Av. Central #999' WHERE id_hospital = 1;
-SELECT id_hospital, nombre, direccion FROM HOSPITAL WHERE id_hospital = 1;
+INSERT INTO TRABAJA (id_Hospital, id_medico) VALUES (16, 20);
 ROLLBACK;
-SELECT id_hospital, nombre, direccion FROM HOSPITAL WHERE id_hospital = 1;`,
+SELECT * FROM TRABAJA WHERE id_Hospital = 16 AND id_medico = 20;`,
         solutionQuery: `START TRANSACTION;
-UPDATE HOSPITAL SET direccion = 'Nueva Av. Central #999' WHERE id_hospital = 1;
-ROLLBACK;
-SELECT id_hospital, nombre, direccion FROM HOSPITAL WHERE id_hospital = 1;`,
-        expectedResultNote: 'El primer SELECT reflejará la modificación temporal, y el segundo SELECT confirmará que el ROLLBACK restituyó el valor original.'
+INSERT INTO TRABAJA (id_Hospital, id_medico) VALUES (16, 20);
+ROLLBACK;`,
+        expectedResultNote: 'El SELECT confirmará que no se insertó ninguna fila debido al ROLLBACK.'
       }
     ]
   },
@@ -423,65 +613,74 @@ SELECT id_hospital, nombre, direccion FROM HOSPITAL WHERE id_hospital = 1;`,
     title: 'Workbook 8: Triggers (Disparadores)',
     badgeText: 'WB8 • Auditoría y Validación',
     iconName: 'Zap',
-    description: 'Automatización con Triggers (BEFORE/AFTER, INSERT/UPDATE/DELETE), uso de NEW y OLD, y lanzamiento de excepciones con SIGNAL SQLSTATE.',
+    description: 'Automatización con Triggers (BEFORE/AFTER, INSERT/UPDATE/DELETE), uso de pseudo-tablas NEW/OLD y SIGNAL SQLSTATE 45000.',
     category: 'Programación Procedural',
     requiresSqlConsole: true,
     theory: [
       {
-        title: '1. Eventos y Tiempos de Disparo',
+        title: '1. Eventos DML y Tiempos de Disparo',
         content: [
-          'Un Trigger es un objeto de base de datos asociado a una tabla que se ejecuta automáticamente cuando ocurre un evento DML (INSERT, UPDATE o DELETE).',
-          'Tiempos de ejecución: BEFORE (se dispara antes de validar la inserción/cambio) y AFTER (se dispara inmediatamente después de modificar la tabla).'
+          'Un trigger se ejecuta automáticamente ante eventos DML a nivel de fila (FOR EACH ROW).'
         ],
         tables: {
           headers: ['Evento DML', 'Objeto OLD', 'Objeto NEW'],
           rows: [
-            ['INSERT', 'No disponible (NULL)', 'Contiene los nuevos valores a insertar (NEW.columna)'],
-            ['UPDATE', 'Contiene los valores antes del cambio (OLD.columna)', 'Contiene los nuevos valores asignados (NEW.columna)'],
-            ['DELETE', 'Contiene los valores de la fila eliminada (OLD.columna)', 'No disponible (NULL)']
+            ['INSERT', 'NULL', 'NEW.columna (Valores a insertar)'],
+            ['UPDATE', 'OLD.columna (Valores previos)', 'NEW.columna (Nuevos valores)'],
+            ['DELETE', 'OLD.columna (Valores eliminados)', 'NULL']
           ]
-        }
-      },
-      {
-        title: '2. Validación con SIGNAL SQLSTATE 45000',
-        content: [
-          'Para abortar una operación DML no deseada dentro de un trigger BEFORE, se genera un error mediante SIGNAL SQLSTATE \'45000\'.'
-        ],
-        syntax: 'DELIMITER $$\nCREATE TRIGGER trg_validar_telefono_paciente\nBEFORE INSERT ON PACIENTE\nFOR EACH ROW\nBEGIN\n    IF LENGTH(NEW.telefono) != 8 THEN\n        SIGNAL SQLSTATE \'45000\'\n        SET MESSAGE_TEXT = \'Error: El número de teléfono celular debe tener exactamente 8 dígitos.\';\n    END IF;\nEND $$\nDELIMITER ;',
-        codeExample: `-- Creación de Bitácora de Auditoría para Cambios en Médicos
-CREATE TABLE IF NOT EXISTS AUDITORIA_MEDICO (
+        },
+        syntax: 'DELIMITER //\nCREATE TRIGGER trg_validar_telefono\nBEFORE INSERT ON PACIENTE\nFOR EACH ROW\nBEGIN\n    IF LENGTH(NEW.telefono) <> 8 THEN\n        SIGNAL SQLSTATE \'45000\' SET MESSAGE TEXT = \'El teléfono debe tener 8 dígitos.\';\n    END IF;\nEND //\nDELIMITER ;',
+        codeExample: `-- Auditoría de Inserción en Pacientes
+CREATE TABLE AUDITORIA_PACIENTE (
     id_auditoria INT AUTO_INCREMENT PRIMARY KEY,
-    id_medico INT,
-    telefono_antiguo VARCHAR(15),
-    telefono_nuevo VARCHAR(15),
-    fecha_modificacion DATETIME,
-    usuario VARCHAR(50)
+    id_paciente INT,
+    accion VARCHAR(50),
+    fecha DATETIME
 );
 
-DELIMITER $$
-CREATE TRIGGER trg_audit_medico_update
-AFTER UPDATE ON MEDICO
+DELIMITER //
+CREATE TRIGGER trg_log_insert_paciente
+AFTER INSERT ON PACIENTE
 FOR EACH ROW
 BEGIN
-    IF OLD.telefono <> NEW.telefono THEN
-        INSERT INTO AUDITORIA_MEDICO (id_medico, telefono_antiguo, telefono_nuevo, fecha_modificacion, usuario)
-        VALUES (NEW.id_medico, OLD.telefono, NEW.telefono, NOW(), USER());
-    END IF;
-END $$
+    INSERT INTO AUDITORIA_PACIENTE(id_paciente, accion, fecha)
+    VALUES (NEW.id_paciente, 'Inserción', NOW());
+END //
 DELIMITER ;`
       }
     ],
     exercises: [
       {
-        id: 'wb8-ex1',
-        title: 'Auditoría de Modificación de Teléfonos',
-        description: 'Prueba la ejecución de un trigger de auditoría al modificar el número telefónico de un médico.',
+        id: 'wb8-ex2',
+        title: 'Trigger: Validar longitud de teléfono de paciente (= 8 dígitos)',
+        description: 'Genera un error con SIGNAL SQLSTATE 45000 si el teléfono no tiene 8 dígitos.',
         difficulty: 'Avanzado',
-        initialQuery: `UPDATE MEDICO SET telefono = '71112233' WHERE id_medico = 1;
-SELECT * FROM AUDITORIA_MEDICO ORDER BY id_auditoria DESC LIMIT 1;`,
-        solutionQuery: `UPDATE MEDICO SET telefono = '71112233' WHERE id_medico = 1;
-SELECT * FROM AUDITORIA_MEDICO ORDER BY id_auditoria DESC LIMIT 1;`,
-        expectedResultNote: 'Registra de manera automática la fila con OLD.telefono y NEW.telefono en la tabla de auditoría.'
+        initialQuery: `DROP TRIGGER IF EXISTS trg_validar_telefono_pac;
+
+DELIMITER //
+CREATE TRIGGER trg_validar_telefono_pac
+BEFORE INSERT ON PACIENTE
+FOR EACH ROW
+BEGIN
+    IF LENGTH(NEW.telefono) <> 8 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El teléfono debe tener 8 dígitos.';
+    END IF;
+END //
+DELIMITER ;`,
+        solutionQuery: `DROP TRIGGER IF EXISTS trg_validar_telefono_pac;
+
+DELIMITER //
+CREATE TRIGGER trg_validar_telefono_pac
+BEFORE INSERT ON PACIENTE
+FOR EACH ROW
+BEGIN
+    IF LENGTH(NEW.telefono) <> 8 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El teléfono debe tener 8 dígitos.';
+    END IF;
+END //
+DELIMITER ;`,
+        expectedResultNote: 'Bloquea la inserción si el teléfono no cumple la validación.'
       }
     ]
   },
@@ -491,136 +690,130 @@ SELECT * FROM AUDITORIA_MEDICO ORDER BY id_auditoria DESC LIMIT 1;`,
     title: 'Workbook 9: Conectividad a Base de Datos',
     badgeText: 'WB9 • Node.js & Python',
     iconName: 'Network',
-    description: 'Integración y conectividad a MySQL desde lenguajes de programación: Node.js (mysql2 con Promises) y Python (mysql-connector & Streamlit).',
+    description: 'Integración de conectores oficiales y arquitecturas de conexión entre MySQL, Node.js (mysql2, Express) y Python (mysql-connector, Streamlit, Pandas).',
     category: 'Integración & Seguridad',
     requiresSqlConsole: false,
     theory: [
       {
-        title: '1. Conectividad en Node.js (Driver mysql2)',
+        title: '1. Conectividad JavaScript (Node.js + mysql2)',
         content: [
-          'En entornos JavaScript/Node.js se utiliza la librería mysql2/promise para manejar conexiones asíncronas de alto rendimiento con Async/Await.',
-          'Se recomienda emplear un Connection Pool (createPool) para optimizar el reúso de sockets.'
+          'Node.js se comunica con MySQL a través del protocolo cliente/servidor TCP utilizando el driver mysql2 optimizado con Promises (async/await).'
         ],
-        syntax: `// Archivo: db.js (Node.js)
+        tables: {
+          headers: ['Acción', 'Sintaxis Node.js (mysql2)', 'Descripción'],
+          rows: [
+            ['Pool de Conexiones', 'const pool = mysql.createPool({ host, user, database });', 'Crea conjunto administrado de sockets.'],
+            ['Ejecutar Consulta', 'const [rows, fields] = await pool.query("SELECT * FROM MEDICO");', 'Ejecuta consulta SQL asíncrona.']
+          ]
+        },
+        syntax: `// database.js (Node.js)
 const mysql = require('mysql2/promise');
 
 const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'wb_hospital',
-  port: process.env.DB_PORT || 3306,
-  waitForConnections: true,
-  connectionLimit: 10
+    host: 'localhost',
+    user: 'root',
+    password: '',
+    database: 'learning_db',
+    port: 3306,
+    waitForConnections: true,
+    connectionLimit: 10
 });
 
 module.exports = pool;`,
-        codeExample: `// Archivo: executeQuery.js
-const pool = require('./db');
+        codeExample: `// server.js (Express HTTP Server)
+const express = require('express');
+const pool = require('./database');
+const app = express();
 
-async function obtenerMedicos() {
-  try {
-    const [rows, fields] = await pool.query('SELECT * FROM MEDICO WHERE especialidad = ?', ['Cardiología']);
-    console.log('Médicos encontrados:', rows);
-    return rows;
-  } catch (error) {
-    console.error('Error al ejecutar consulta:', error.message);
-    throw error;
-  }
-}`
+app.post('/api/sql', async (req, res) => {
+    try {
+        const [rows] = await pool.query(req.body.query);
+        res.json({ success: true, rows });
+    } catch (err) {
+        res.status(400).json({ success: false, error: err.message });
+    }
+});`
       },
       {
-        title: '2. Conectividad en Python (mysql-connector-python)',
+        title: '2. Conectividad Python (mysql-connector + Streamlit)',
         content: [
-          'En Python se utiliza el conector oficial de MySQL interactuando a través de objetos cursor.'
+          'Python implementa la norma PEP 249 mediante el conector mysql-connector-python e interactúa con interfaces de análisis mediante Pandas y Streamlit.'
         ],
-        syntax: `# Archivo: app.py (Python)
+        syntax: `# database.py (Python)
 import mysql.connector
 
-try:
-    conexion = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="wb_hospital"
-    )
-    if conexion.is_connected():
-        cursor = conexion.cursor(dictionary=True)
-        cursor.execute("SELECT * FROM HOSPITAL")
-        hospitales = cursor.fetchall()
-        for h in hospitales:
-            print(f"ID: {h['id_hospital']} - Nombre: {h['nombre']}")
-except mysql.connector.Error as err:
-    print(f"Error de conexión: {err}")
-finally:
-    if 'conexion' in locals() and conexion.is_connected():
-        cursor.close()
-        conexion.close()`,
-        codeExample: `# Integración con Streamlit para dashboard interactivo
+def obtener_conexion():
+    return mysql.connector.connect(
+        host='localhost',
+        user='root',
+        password='',
+        database='learning_db',
+        port=3306
+    )`,
+        codeExample: `# app.py (Streamlit Dashboard)
 import streamlit as st
-import mysql.connector
+import pandas as pd
+from database import obtener_conexion
 
-st.title("Panel de Administración - Ayuda Workbooks")
-# Código de renderizado Streamlit...`
+st.title("Consola SQL Python")
+sql = st.text_area("Ingresa sentencia SQL:")
+if st.button("Ejecutar"):
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute(sql)
+    df = pd.DataFrame(cursor.fetchall(), columns=cursor.column_names)
+    st.dataframe(df)`
       }
     ],
-    exercises: [
-      {
-        id: 'wb9-ex1',
-        title: 'Verificación de Estructura de Endpoint Express API',
-        description: 'Revisa la respuesta JSON que retorna la API Node.js cuando la interfaz frontend solicita ejecutar una consulta.',
-        difficulty: 'Intermedio',
-        initialQuery: 'SELECT id_medico, nombre FROM MEDICO LIMIT 5;',
-        solutionQuery: 'SELECT id_medico, nombre FROM MEDICO LIMIT 5;',
-        expectedResultNote: 'La API convierte las columnas y filas de MySQL en un objeto JSON consumible por la consola React.'
-      }
-    ]
+    exercises: [] // Sin ejercicios prácticos SQL en las instrucciones
   },
   {
     id: 10,
     slug: 'wb10-gestion-usuarios',
-    title: 'Workbook 10: Gestión de Usuarios y Roles',
+    title: 'Workbook 10: Gestión de Usuarios',
     badgeText: 'WB10 • Seguridad SQL',
     iconName: 'ShieldCheck',
-    description: 'Control de acceso, administración de usuarios (`CREATE USER`), privilegios DDL/DML (`GRANT`, `REVOKE`) y eliminación de cuentas (`DROP USER`).',
+    description: 'Control de acceso, administración de usuarios (`CREATE USER`), privilegios DDL/DML (`GRANT`, `REVOKE`), Roles en MySQL 8.0+ y eliminación de cuentas.',
     category: 'Integración & Seguridad',
     requiresSqlConsole: true,
     theory: [
       {
-        title: '1. Modelo de Seguridad e Identificación de Usuarios',
+        title: '1. Modelo de Usuarios y Privilegios en MySQL',
         content: [
-          'En MySQL la identidad de un usuario se compone del nombre de cuenta y del host desde el cual se conecta: \'usuario\'@\'host\'.',
-          'Hosts comunes: \'localhost\' (solo local), \'%\' (cualquier IP remota), \'192.168.1.%\' (red local especificada).'
+          'En MySQL la cuenta de usuario se define por el par \'usuario\'@\'host\'. Permite control granular de permisos a nivel Global, de Base de Datos o de Tabla.'
         ],
         tables: {
-          headers: ['Comando de Seguridad', 'Propósito', 'Sintaxis de Ejemplo'],
+          headers: ['Acción de Seguridad', 'Sintaxis SQL'],
           rows: [
-            ['CREATE USER', 'Crea una cuenta con contraseña segura', 'CREATE USER \'recepcion\'@\'localhost\' IDENTIFIED BY \'Pass123!\';'],
-            ['GRANT', 'Concede permisos específicos sobre BD/Tablas', 'GRANT SELECT, INSERT ON wb_hospital.* TO \'recepcion\'@\'localhost\';'],
-            ['REVOKE', 'Retira permisos otorgados previamente', 'REVOKE INSERT ON wb_hospital.* FROM \'recepcion\'@\'localhost\';'],
-            ['FLUSH PRIVILEGES', 'Recarga las tablas de concesiones en memoria', 'FLUSH PRIVILEGES;'],
-            ['DROP USER', 'Elimina definitivamente la cuenta de usuario', 'DROP USER \'recepcion\'@\'localhost\';']
+            ['Crear usuario', 'CREATE USER \'nombre\'@\'host\' IDENTIFIED BY \'contraseña\';'],
+            ['Otorgar privilegios', 'GRANT privilegios ON db.tabla TO \'nombre\'@\'host\';'],
+            ['Revocar privilegios', 'REVOKE privilegios ON db.tabla FROM \'nombre\'@\'host\';'],
+            ['Ver privilegios', 'SHOW GRANTS FOR \'nombre\'@\'host\';'],
+            ['Eliminar usuario', 'DROP USER \'nombre\'@\'host\';']
           ]
-        }
-      },
-      {
-        title: '2. Ejemplo Completo de Matriz de Permisos',
-        content: [
-          'Es recomendable aplicar el Principio del Menor Privilegio (Least Privilege Principle).'
-        ],
-        syntax: '-- 1. Crear usuario de consulta únicamente\nCREATE USER \'auditor\'@\'localhost\' IDENTIFIED BY \'Audit2025$\';\n\n-- 2. Otorgar solo lecturas en la base de datos wb_hospital\nGRANT SELECT ON wb_hospital.* TO \'auditor\'@\'localhost\';\n\n-- 3. Ver permisos asignados\nSHOW GRANTS FOR \'auditor\'@\'localhost\';\n\n-- 4. Revocar permiso\nREVOKE SELECT ON wb_hospital.* FROM \'auditor\'@\'localhost\';',
+        },
+        syntax: '-- Ejemplo de Administración de Privilegios\nCREATE USER \'admin_hosp\'@\'localhost\' IDENTIFIED BY \'hosp2026\';\nGRANT ALL PRIVILEGES ON learning_db.HOSPITAL TO \'admin_hosp\'@\'localhost\';\nSHOW GRANTS FOR \'admin_hosp\'@\'localhost\';',
         codeExample: `SHOW GRANTS FOR CURRENT_USER();`
       }
     ],
     exercises: [
       {
         id: 'wb10-ex1',
-        title: 'Inspección de Permisos de la Sesión Actual',
-        description: 'Ejecuta la consulta de seguridad para visualizar todos los privilegios concedidos a tu usuario activo en MySQL.',
+        title: 'Seguridad: Crear usuario admin_hosp',
+        description: 'Crea el usuario `admin_hosp` en `localhost` con contraseña `hosp2026`.',
         difficulty: 'Fácil',
-        initialQuery: 'SHOW GRANTS FOR CURRENT_USER();',
-        solutionQuery: 'SHOW GRANTS FOR CURRENT_USER();',
-        expectedResultNote: 'Lista todos los privilegios (GRANT ALL PRIVILEGES, SELECT, etc.) asignados a la sesión.'
+        initialQuery: 'CREATE USER \'admin_hosp\'@\'localhost\' IDENTIFIED BY \'hosp2026\';',
+        solutionQuery: 'CREATE USER \'admin_hosp\'@\'localhost\' IDENTIFIED BY \'hosp2026\';\nSELECT user, host FROM mysql.user WHERE user = \'admin_hosp\';',
+        expectedResultNote: 'Crea el usuario en las tablas de sistema de MySQL.'
+      },
+      {
+        id: 'wb10-ex2',
+        title: 'Seguridad: Otorgar privilegios a admin_hosp sobre HOSPITAL',
+        description: 'Otorga todos los privilegios sobre la tabla HOSPITAL al usuario `admin_hosp`.',
+        difficulty: 'Intermedio',
+        initialQuery: 'GRANT ALL PRIVILEGES ON learning_db.HOSPITAL TO \'admin_hosp\'@\'localhost\';',
+        solutionQuery: 'GRANT ALL PRIVILEGES ON learning_db.HOSPITAL TO \'admin_hosp\'@\'localhost\';\nSHOW GRANTS FOR \'admin_hosp\'@\'localhost\';',
+        expectedResultNote: 'Otorga los permisos y los muestra con SHOW GRANTS.'
       }
     ]
   }
